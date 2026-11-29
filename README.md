@@ -330,60 +330,6 @@ vendor tier predictions, consistently across all three award tiers.*
 
 ## Business Recommendations
 
-The trained models were applied to different business scenarios based on
-the procurement dataset. The outcomes lead to the following business
-recommendations:
-
-- **Part 1 — Throughput monitoring:** Applying the champion model to the
-38,047 currently open cases shows predicted clearing times ranging from
-~32 days (Gold-tier vendors) to ~106 days on average (Insufficient Data
-vendors). Two groups require closer monitoring: **"Insufficient Data"
-vendors** (slowest predicted times, likely reflecting less-established
-relationships or weaker internal invoicing standards) and **"No Award"
-vendors** (68% of all open cases — even a moderate per-case delay
-translates into substantial aggregate business impact given this scale).
-Gold-tier vendors, by contrast, process fast enough to plausibly support
-early-payment discount terms where such arrangements exist.
-
-- **Part 2 — Vendor tier prediction:** Model B estimates a full probability
-distribution across all three award tiers for new or thin-history
-vendors — not just a single label — letting a user judge how much to
-trust each prediction. In practice: **treat predictions with a clear top
-probability (>80–90%) as reliable**; treat a close call between adjacent
-tiers (e.g. Bronze vs. Silver+, probabilities within ~15 percentage
-points) as "likely better than average, but the exact tier is uncertain"
-— worth a closer manual look rather than an automatic classification.
-
-  Selecting three representative cases, the model reveals the following:
-
-  | Case | Item Category | Order Value | Bronze | No Award | Silver+ | Predicted | Actual |
-  |---|---|---|---|---|---|---|---|
-  | A | Sales | €2 | 0.1% | 0.0% | **99.9%** | Silver+ | Silver+ ✓ |
-  | B | Packaging | €18,984 | 0.0% | **100.0%** | 0.0% | No Award | No Award ✓ |
-  | C | Sales | €31 | **53.6%** | 8.2% | 38.2% | Bronze | Silver+ ✗ |
-
-  Cases A and B illustrate a confident, correct prediction (**>99%** top
-  probability); Case C illustrates the model's known limitation — a genuine
-  Silver+ vendor predicted as Bronze, with the top two probabilities only
-  ~15 percentage points apart, exactly the kind of close call the guidance
-  above warns against treating as definitive.
-
-**Overall**, neither Part 1's nor Part 2's models achieve strong
-predictive power in isolation. **Model A (existing vendors) is
-particularly limited** — with only 445 rated vendors available, neither
-Logistic Regression nor Decision Tree reached strong performance (macro
-F1 0.455/0.416), a genuine sample-size constraint rather than a fixable
-modeling gap. It is therefore **not recommended for standalone business
-use** in its current form. However, the two genuine **champion models** —
-**tuned XGBoost** for throughput prediction and **Random Forest** for
-Model B's vendor-tier prediction — are trained on a substantially larger
-dataset and show promising results; they **could support — not replace —
-manual review**, especially for close calls, serving as an early-warning
-and monitoring tool to flag which open cases and which vendors need a
-closer look.
-
-## Business Recommendations
-
 The findings of the prediction models and of the overall process mining analysis (summarized in the Power BI report) are combined in an impact/effort matrix to prioritize actions. Each recommendation is placed by its expected **payoff** (backed by figures from the notebooks and the Power BI report; page numbers refer to the report) and the **effort** to implement it (an estimate), following the impact/effort matrix of the [American Society for Quality](https://asq.org/quality-resources/impact-effort-matrix) and the PICK chart for process improvement decisions ([Badiru & Thomas, 2013](https://www.afit.edu/BIOS/publications/BadiruandThomas,PICKChartQuantification,2013.pdf)). Both approaches help to identify the most useful ideas relative to the effort of implementing them. The PICK chart sorts them into four quadrants: **Possible** (easy, low payoff), **Implement** (easy, high payoff), **Challenge** (hard, high payoff) and **Kill** (hard, low payoff). The data shows where time is lost, not why; the recommendations are therefore starting points to investigate and validate with process owners in a real setting.
 
 ### Using the prediction models
@@ -408,26 +354,6 @@ Neither model is strong enough on its own. **Model A** (existing vendors, 445 ra
 | **High payoff** | **Implement**<br>A1 Review slow large vendors<br>A2 Early warning for open items<br>A3 Analyze slow sub-spend areas<br>A4 Handling of uncleared invoices | **Challenge**<br>A5 Faster clearing after invoice receipt<br>A6 Quicker payment block removal<br>A7 Earlier invoice capture after goods receipt |
 | **Low payoff** | **Possible**<br>A8 Review of quick cancellations | **Kill**<br>A9 Separate validation process for multiple goods receipts and invoices |
 
-```mermaid
-quadrantChart
-    title PICK chart of the proposed actions
-    x-axis Easy --> Hard
-    y-axis Low payoff --> High payoff
-    quadrant-1 Challenge
-    quadrant-2 Implement
-    quadrant-3 Possible
-    quadrant-4 Kill
-    A1 Slow large vendors: [0.25, 0.80]
-    A2 Early warning: [0.35, 0.72]
-    A3 Slow sub-spend areas: [0.18, 0.66]
-    A4 Uncleared invoices: [0.30, 0.58]
-    A5 Faster clearing: [0.60, 0.90]
-    A6 Payment block removal: [0.56, 0.56]
-    A7 Earlier invoice capture: [0.82, 0.64]
-    A8 Quick cancellations: [0.20, 0.25]
-    A9 Separate validation: [0.72, 0.20]
-```
-
 #### Action table
 
 | # | Action | Evidence | Payoff | Effort (estimate) |
@@ -441,6 +367,8 @@ quadrantChart
 | A7 | Faster invoice capture after goods receipt (e.g. e-invoicing) | Goods receipt → invoice receipt causes **13.9%** of all waiting time (median **12.2** days, page 3) | Medium | High |
 | A8 | Review purchase order items that are deleted shortly after creation | **4,808** items go straight from Create Purchase Order Item to Delete Purchase Order Item, after a median of **0.9** days (process map, conformance page) | Low | Low |
 | A9 | Separate validation for items with several goods receipts or invoices | **0%** of these items follow the documented process, but they are only about **3%** of the main flow (page 3) | Low | Medium–high |
+
+*The table lists nine potential actions derived from the analysis; further actions are possible.*
 
 ## Limitations & Further Research
 
