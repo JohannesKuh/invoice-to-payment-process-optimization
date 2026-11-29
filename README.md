@@ -330,7 +330,7 @@ vendor tier predictions, consistently across all three award tiers.*
 
 ## Business Recommendations
 
-The findings of the prediction models and of the overall process mining analysis (summarized in the Power BI report) are combined in an impact/effort matrix to prioritize actions, following the impact/effort matrix of the [American Society for Quality](https://asq.org/quality-resources/impact-effort-matrix) and the PICK chart for process improvement decisions ([Badiru & Thomas, 2013](https://www.afit.edu/BIOS/publications/BadiruandThomas,PICKChartQuantification,2013.pdf)). Each recommendation is rated by its expected **payoff** and the **difficulty** of implementing it; both ratings are estimates, with the payoff based on the evidence from the notebooks and the Power BI report (page numbers refer to the report). The PICK chart sorts the recommendations into four quadrants: **Possible** (easy, low payoff), **Implement** (easy, high payoff), **Challenge** (hard, high payoff) and **Kill** (hard, low payoff). The data shows where time is lost, not why. In a real project, the recommendations would be starting points to investigate and validate with the process owners, who were not available for this public dataset.
+The recommendations cover two areas: how to use the prediction models in practice and which process improvements to prioritize. The findings of the prediction models and of the overall process mining analysis (summarized in the Power BI report) are combined in an impact/effort matrix to prioritize actions, following the impact/effort matrix of the [American Society for Quality](https://asq.org/quality-resources/impact-effort-matrix) and the PICK chart for process improvement decisions ([Badiru & Thomas, 2013](https://www.afit.edu/BIOS/publications/BadiruandThomas,PICKChartQuantification,2013.pdf)). Each recommendation is rated by its expected **payoff** and the **difficulty** of implementing it; both ratings are estimates, with the payoff based on the evidence from the notebooks and the Power BI report (page numbers refer to the report). The PICK chart sorts the recommendations into four quadrants: **Possible** (easy, low payoff), **Implement** (easy, high payoff), **Challenge** (hard, high payoff) and **Kill** (hard, low payoff). The data shows where time is lost, not why. In a real project, the recommendations would be starting points to investigate and validate with the process owners, who were not available for this public dataset.
 
 ### Using the prediction models
 
@@ -372,36 +372,19 @@ Neither model is strong enough on its own. **Model A** (existing vendors, 445 ra
 
 ## Limitations & Further Research
 
-- **Methodological trade-offs:** A strict as-of-GR prediction point (Part 1)
-excludes some potentially predictive signals to avoid hindsight leakage;
-vendor-grouped splitting prevents data leakage at the cost of
-fine-grained class-balance control; merging Silver and Gold into Silver+
-resolved a small-sample problem for Model A, though Model B's larger
-scale might support keeping them separate.
+- **Data and scope:** The event log is a snapshot of purchase orders from 2018; items still open at extraction appear incomplete (most start months after August 2018 have few cleared items). `companyID_0000` accounts for over 99.6% of cases, leaving the remaining subsidiaries too small for a meaningful comparison and the dataset is almost entirely concentrated in a single 13-month window (Jan 2018–Jan 2019), leaving too little genuine variation for a time-based analysis (Notebooks 1, 2 and 4).
 
-- **Known limitations:** Silver+ remains difficult to predict across every
-model tested — likely a genuine data limitation, not a fixable modeling
-gap. Model B's predictions rest heavily on just two features
-(`spend_classification_NPR` and `order_value`, 58% combined importance),
-so its robustness depends on those two fields' ongoing data quality. Only
-four mainstream models were tested per part; LightGBM/CatBoost were
-considered but not included given time constraints. Subsidiary/company-
-and time-period segmentation were both considered (Notebooks 1, 2 and 4)
-but not pursued as standalone findings — `companyID_0000` accounts for
-over 99.6% of cases, leaving the remaining subsidiaries too small for a
-meaningful comparison and the dataset is almost entirely concentrated in
-a single 13-month window (Jan 2018–Jan 2019), leaving too little genuine
-variation for a time-based analysis.
+- **Process mining:** The de jure model covers only the four core activities of the main flow (Create Purchase Order Item → Record Goods Receipt → Record Invoice Receipt → Clear Invoice) and token-based replay ignores all other activities. Items still open at extraction count as deviations: on completed (cleared) items only, the de jure fit rises from **66.9%** to **85.2%** (172,979 items). No process owners were available to validate the documented process, the findings or the effort estimates in the action table.
 
-- **Further research:** A staged extension predicting from Invoice Receipt
-onward (once `gr_to_ir_days` is known) could improve on Part 1's current
-as-of-GR model; keeping Gold/Silver separate for Model B specifically;
-testing LightGBM/CatBoost for a fuller comparison; investigating whether
-the `sub_spend_area = Labels` throughput gap reflects a genuine process
-bottleneck or a data artifact. See [Planned Extensions](#planned-extensions)
-for the OCPM and social network analysis extensions.
+- **Methodological trade-offs (prediction):** A strict as-of-GR prediction point (Part 1) excludes some potentially predictive signals to avoid hindsight leakage; vendor-grouped splitting prevents data leakage at the cost of fine-grained class-balance control; merging Silver and Gold into Silver+ resolved a small-sample problem for Model A, though Model B's larger scale might support keeping them separate.
 
-*See Notebook 6, Section 6.6 for the full discussion of each point above.*
+- **Known limitations (prediction):** Silver+ remains difficult to predict across every model tested, likely a genuine data limitation rather than a fixable modeling gap. Model B reaches a macro F1 of **0.73** in cross-validation but **0.50** on the test set; the cause of this gap has not yet been analyzed. Model B's predictions rest heavily on just two features (`spend_classification_NPR` and `order_value`, 58% combined importance), so its robustness depends on those two fields' ongoing data quality. Only four mainstream models were tested per part; LightGBM/CatBoost were considered but not included given time constraints.
+
+- **Reporting:** The Power BI report is a monitoring prototype on a static snapshot; live monitoring would need a regular data refresh and alerts in Power BI Service. The process map uses the [From Visuals Process Chart](https://fromvisuals.com/docs/process-chart/), which is free for personal use in Power BI Desktop but requires a license per user in published reports.
+
+- **Further research:** A richer documented process model and conformance checking on completed cases only; an analysis of the cross-validation vs. test gap of Model B; a staged extension predicting from Invoice Receipt onward (once `gr_to_ir_days` is known) to improve on Part 1's current as-of-GR model; keeping Gold/Silver separate for Model B specifically; testing LightGBM/CatBoost for a fuller comparison; investigating whether the `sub_spend_area = Labels` throughput gap reflects a genuine process bottleneck or a data artifact; a comparison with published BPI Challenge 2019 submissions.
+
+*See Notebook 6, Section 6.6 for the full discussion of the prediction points.*
 
 ## Tools & Technologies
 
