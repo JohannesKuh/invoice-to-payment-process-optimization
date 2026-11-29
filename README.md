@@ -382,6 +382,66 @@ manual review**, especially for close calls, serving as an early-warning
 and monitoring tool to flag which open cases and which vendors need a
 closer look.
 
+## Business Recommendations
+
+The findings of the prediction models and of the overall process mining analysis (summarized in the Power BI report) are combined in an impact/effort matrix to prioritize actions. Each recommendation is placed by its expected **payoff** (backed by figures from the notebooks and the Power BI report; page numbers refer to the report) and the **effort** to implement it (an estimate), following the impact/effort matrix of the [American Society for Quality](https://asq.org/quality-resources/impact-effort-matrix) and the PICK chart for process improvement decisions ([Badiru & Thomas, 2013](https://www.afit.edu/BIOS/publications/BadiruandThomas,PICKChartQuantification,2013.pdf)). Both approaches help to identify the most useful ideas relative to the effort of implementing them. The PICK chart sorts them into four quadrants: **Possible** (easy, low payoff), **Implement** (easy, high payoff), **Challenge** (hard, high payoff) and **Kill** (hard, low payoff). The data shows where time is lost, not why; the recommendations are therefore starting points to investigate and validate with process owners in a real setting.
+
+### Using the prediction models
+
+- **Part 1, throughput monitoring:** applied to the **38,047** open cases, the champion model predicts average clearing times from **~32 days** (Gold-tier vendors) to **~106 days** (vendors with insufficient data). "No Award" vendors hold **68%** of the open cases, so even moderate delays add up; Gold-tier vendors are fast enough to support early-payment discounts where such terms exist.
+- **Part 2, new-vendor tiers:** Model B returns a probability per tier, not just a label. Predictions with a clear top probability (**> 80–90%**) can be treated as reliable; close calls between adjacent tiers (within **~15** percentage points) need a manual look.
+
+  | Case | Item Category | Order Value | Bronze | No Award | Silver+ | Predicted | Actual |
+  |---|---|---|---|---|---|---|---|
+  | A | Sales | €2 | 0.1% | 0.0% | **99.9%** | Silver+ | Silver+ ✓ |
+  | B | Packaging | €18,984 | 0.0% | **100.0%** | 0.0% | No Award | No Award ✓ |
+  | C | Sales | €31 | **53.6%** | 8.2% | 38.2% | Bronze | Silver+ ✗ |
+
+  Cases A and B are confident, correct predictions; Case C shows the model's main limitation: a Silver+ vendor predicted as Bronze, with the top two probabilities only ~15 points apart.
+
+Neither model is strong enough on its own. **Model A** (existing vendors, 445 rated vendors) stays limited (macro F1 **0.455** / **0.416**) and is not recommended for standalone use. The champions, **tuned XGBoost** (RMSE **20** days) and **Random Forest** for Model B (macro F1 **0.73** in cross-validation, **0.50** on the test set), can **support, not replace, manual review**. Overall, they can serve as an early-warning and monitoring tool to flag which open cases and which vendors need a closer look.
+
+### PICK Chart
+
+|  | **Easy** | **Hard** |
+|---|---|---|
+| **High payoff** | **Implement**<br>A1 Review slow large vendors<br>A2 Early warning for open items<br>A3 Analyze slow sub-spend areas<br>A4 Handling of uncleared invoices | **Challenge**<br>A5 Faster clearing after invoice receipt<br>A6 Quicker payment block removal<br>A7 Earlier invoice capture after goods receipt |
+| **Low payoff** | **Possible**<br>A8 Review of quick cancellations | **Kill**<br>A9 Separate validation process for multiple goods receipts and invoices |
+
+```mermaid
+quadrantChart
+    title PICK chart of the proposed actions
+    x-axis Easy --> Hard
+    y-axis Low payoff --> High payoff
+    quadrant-1 Challenge
+    quadrant-2 Implement
+    quadrant-3 Possible
+    quadrant-4 Kill
+    A1 Slow large vendors: [0.25, 0.80]
+    A2 Early warning: [0.35, 0.72]
+    A3 Slow sub-spend areas: [0.18, 0.66]
+    A4 Uncleared invoices: [0.30, 0.58]
+    A5 Faster clearing: [0.60, 0.90]
+    A6 Payment block removal: [0.56, 0.56]
+    A7 Earlier invoice capture: [0.82, 0.64]
+    A8 Quick cancellations: [0.20, 0.25]
+    A9 Separate validation: [0.72, 0.20]
+```
+
+#### Action table
+
+| # | Action | Evidence | Payoff | Effort (estimate) |
+|---|---|---|---|---|
+| A1 | Review payment terms and clearing with the largest slow-paying vendors | `vendorID_0104` (€32.1M net worth) pays **1.0%** within 30 days, `vendorID_0136` **2.5%** (clearing **105.9** days); the top 10 vendors hold **23.1%** of net worth (page 4) | High | Low |
+| A2 | Implement an early warning for open items: model prediction for typical items, a simple rule for long-running ones (e.g. open > 60 days after goods receipt) | The clearing-time model is most precise for typical durations (RMSE **12.83** days for 61–90 days) and least for long ones (**30.27** days for > 90 days, page 5) | Medium–high | Low |
+| A3 | Analyze the slowest sub-spend areas first | Sub-spend area is the strongest driver of clearing time (**52.3%** of XGBoost feature importance, page 5) | Medium–high | Low |
+| A4 | Clear or close invoices that are not followed by clearing | **13.2%** of invoices in the main flow are not followed by clearing, up to **23.2%** for `vendorID_0136` (page 3); part of them are items still open at extraction | Medium | Low |
+| A5 | Speed up clearing after invoice receipt (payment-run frequency, approval workflow) | Invoice receipt → clearing causes **35.3%** of all waiting time (median **37.3** days); only **37.4%** of invoices are paid within 30 days vs. the 95% Fair Payment Code target (pages 1 and 3) | High | Medium |
+| A6 | Shorten payment-block handling | Remove Payment Block → Clear Invoice causes **11.0%** of all waiting time (median **27.7** days, page 3) | Medium | Medium |
+| A7 | Faster invoice capture after goods receipt (e.g. e-invoicing) | Goods receipt → invoice receipt causes **13.9%** of all waiting time (median **12.2** days, page 3) | Medium | High |
+| A8 | Review purchase order items that are deleted shortly after creation | **4,808** items go straight from Create Purchase Order Item to Delete Purchase Order Item, after a median of **0.9** days (process map, conformance page) | Low | Low |
+| A9 | Separate validation for items with several goods receipts or invoices | **0%** of these items follow the documented process, but they are only about **3%** of the main flow (page 3) | Low | Medium–high |
+
 ## Limitations & Further Research
 
 - **Methodological trade-offs:** A strict as-of-GR prediction point (Part 1)
