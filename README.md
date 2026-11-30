@@ -443,13 +443,7 @@ Neither model is strong enough on its own. **Model A** (existing vendors, 445 ra
 
 ## Tools & Technologies
 
-- **Used in this project:** PM4Py · scikit-learn · XGBoost · Optuna ·
-Weights & Biases · SHAP · dtreeviz · joblib
-
-- **Planned for future extensions** (see [Planned Extensions](#planned-extensions)
-and [`planned-extensions.md`](planned-extensions.md)): Power BI
-(incl. native Python visual integration) · Process.Science (Power BI
-visual)
+PM4Py · OCPQ · pandas · NetworkX · statsmodels · scikit-learn · XGBoost · Optuna · Weights & Biases · SHAP · dtreeviz · joblib · Power BI (DAX, Power Query M, PBIP/TMDL) · [From Visuals Process Chart](https://fromvisuals.com/docs/process-chart/)
 
 ## Repository Structure
 
@@ -459,7 +453,6 @@ invoice-to-payment-process-optimization/
 ├── README.md
 ├── LICENSE
 ├── .gitignore
-├── planned-extensions.md
 │
 ├── notebooks/
 │   ├── 01_data_loading_cleaning.ipynb
@@ -469,42 +462,26 @@ invoice-to-payment-process-optimization/
 │   ├── 05_feature_engineering.ipynb
 │   ├── 06_throughput_and_vendor_prediction.ipynb
 │   ├── 07_shap_dtreeviz_explainability.ipynb
-│   ├── 08_social_network_analysis.ipynb            ← finished, not published yet
-│   └── 09_object_centric_process_mining.ipynb      ← planned
+│   ├── 08_social_network_analysis.ipynb
+│   ├── 09_object_centric_process_mining.ipynb
+│   └── 10_powerbi_data_prep.ipynb
 │
-├── powerbi/                                        ← stretch goal, not yet started
-│   ├── InvoiceToPayment.pbip
-│   ├── InvoiceToPayment.SemanticModel/             (TMDL: tables, measures, relationships)
-│   ├── InvoiceToPayment.Report/
-│   └── InvoiceToPayment.pdf                        (static export)
-│
-├── docs/                                           ← stretch goal, not yet started
-│   └── data-model.md                               (measures and relationships via INFO.VIEW)
+├── powerbi/
+│   ├── invoice_to_payment_report.pbip              (Power BI project)
+│   ├── invoice_to_payment_report.SemanticModel/    (TMDL: tables, measures, relationships)
+│   ├── invoice_to_payment_report.Report/           (report pages and visuals)
+│   ├── invoice_to_payment_report.pdf               (static export, five pages)
+│   └── invoice_to_payment_process_map.pdf          (static export of the process map report)
 │
 └── images/
     ├── 02_process_discovery/
-    │   ├── petri_net_3way_before_gr.png
-    │   └── petri_net_3way_before_gr_no_srm.png
     ├── 03_conformance_checking/
-    │   ├── de_facto_model.png
-    │   └── de_jure_model.png
     ├── 04_process_enhancement/
-    │   └── activity_bottleneck_by_theme.png
     ├── 06_throughput_and_vendor_prediction/
-    │   ├── part1_predicted_vs_actual.png
-    │   ├── part1_xgboost_feature_importance.png
-    │   ├── model_a_confusion_matrices_full_dataset.png
-    │   ├── model_b_confusion_matrix.png
-    │   └── model_b_feature_importance.png
     ├── 07_shap_dtreeviz_explainability/
-    │   ├── part1_shap_summary.png
-    │   ├── dtreeviz_part1.png
-    │   ├── model_b_shap_summary.png
-    │   └── dtreeviz_part2.png
     ├── 08_social_network_analysis/
-    │   ├── handover_network.png
-    │   └── workload_vs_service_time.png
-    └── powerbi/                                    ← stretch goal, not yet started
+    ├── 09_object_centric_process_mining/
+    └── powerbi/                                    (screenshots of all report pages)
 ```
 
 ## Acknowledgements
