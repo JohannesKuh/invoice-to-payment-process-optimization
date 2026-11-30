@@ -353,6 +353,12 @@ vendor tier predictions, consistently across all three award tiers.*
 
 ![Handover-of-work network](images/08_social_network_analysis/handover_network.png)
 
+*Figure 7: The handover-of-work network shows the four resource roles: work
+sinks at the end of the process (`user_002`, `user_005`), brokers between
+process phases (`user_029`, `user_071`), a source starting cases
+(`user_045`) and a hub at invoice entry (`user_013`); batch accounts (orange)
+sit between human steps rather than forming chains.*
+
 **Object-centric process mining (Notebook 9):**
 - Object multiplicity is rare: **79.20%** of items have exactly one goods receipt and one invoice; more related objects do not go with longer payment delay (Spearman **−0.009**), but surplus invoices do (median clearing time **55.04** vs. **31.11** days for surplus goods receipts)
 - The object-centric directly-follows graph separates the invoice and goods receipt flows: invoices mostly run Vendor creates invoice → Record Invoice Receipt → Clear Invoice, a second path leads via Remove Payment Block (**54,359** invoice receipts, **46,944** of them then cleared), and **29,516** invoices end at the receipt without clearing; goods receipts have a single step (**2,001** cancellations)
@@ -361,12 +367,21 @@ vendor tier predictions, consistently across all three award tiers.*
 
 ![Object-centric directly-follows graph](images/09_object_centric_process_mining/ocdfg.png)
 
+*Figure 8: The object-centric directly-follows graph separates the invoice
+flow (top) from the goods receipt flow (bottom); invoices take either the
+direct path to clearing or a second path via payment block removal, while
+goods receipts have a single step.*
+
 **Power BI reports (Notebook 10, [main report PDF](powerbi/invoice_to_payment_report.pdf), [process map PDF](powerbi/invoice_to_payment_process_map.pdf)):**
 - The reports reproduce the notebook results exactly (e.g. rule violations **13.16%**, bottleneck median **36.19** days, Notebook 9 segment medians) and bring them together on five pages plus a process map
 - Only **37.4%** of invoices are paid within 30 days and **67.3%** within 60 days, far below the Fair Payment Code's 95% target; invoice receipt → clearing causes **35.3%** of all waiting time between activities
 - **1,373** of **7,711** variants cover the **66.9%** of main-flow items that follow the documented process; on completed items only, the de jure fit rises to **85.2%**, so many apparent deviations are items still open at extraction
 
 ![Power BI report, Overview page](images/powerbi/01_overview.png)
+
+*Figure 9: The Overview page of the Power BI report monitors payment
+performance against the Fair Payment Code: only 37.4% of invoices are paid
+within 30 days and 67.3% within 60 days, far below the 95% target.*
 
 ## Business Recommendations
 
