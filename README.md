@@ -126,6 +126,62 @@ This project follows the three original questions posed by the BPI Challenge, ex
   representative decision tree for structural interpretability, applied
   to both champion models
 
+## Approach
+
+The project follows the process mining cycle of discovery, conformance and enhancement ([van der Aalst, 2022](https://link.springer.com/chapter/10.1007/978-3-031-08848-3_1); [van Eck et al., 2015](https://leemans.ch/publications/papers/caise2015eck.pdf)). The two Power BI reports (`invoice_to_payment_report` and `invoice_to_payment_process_map`) add a monitoring prototype: the [Process Mining Manifesto](https://link.springer.com/chapter/10.1007/978-3-642-28108-2_19) describes operational support as detecting, predicting and recommending; the reports detect deviations and bottlenecks and show the predictions, and the README derives recommendations from them. As the reports are based on a static snapshot instead of running cases, they show what such monitoring could look like rather than providing it.
+
+| Stage | Notebooks | Power BI reports |
+|---|---|---|
+| Data preparation | 01 Data loading & cleaning, 10 Power BI data preparation | – |
+| Discovery | 02 Process discovery, 08 Social network analysis, 09 Object-centric process mining | Main report: 2 Process Explorer; process map: Top Variants |
+| Conformance | 03 Conformance checking | Main report: 3 Deviations & Bottlenecks; process map: Conformance by Variant |
+| Enhancement | 04 Process enhancement, 05 Feature engineering, 06 Throughput and vendor prediction, 07 Explainability | Main report: 4 Vendors & Spend, 5 Prediction Models |
+| Monitoring | – | Main report: 1 Overview (prototype) |
+
+- **Process Mining:** PM4Py for process discovery (Inductive Miner) and
+  conformance checking against the expected purchase-to-pay flow
+- **Segmented analysis:** Where relevant, process discovery, conformance
+  checking and duration analysis are performed both in aggregate and
+  segmented by item category (the four flow types), vendor and activity
+  — since aggregate metrics can mask meaningful variation across these
+  dimensions (e.g. a vendor-wide average duration can look acceptable
+  while masking poor performance concentrated in a few individual
+  vendors).
+- **Conformance checking:** BPI 2019 lacks a formal, machine-readable
+  reference (de jure) process model, a known gap also faced by both
+  winning BPI Challenge 2019 submissions
+  ([Augusto, Leno & Reissner, 2019](https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Student-Submission-1.pdf);
+  [Diba, Remy & Pufahl, 2019](https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-6.pdf)) —
+  this project checks conformance against two baselines instead: (1) a de
+  facto model discovered from the log's dominant behavior and (2) a
+  lightweight de jure reference following the challenge's documented flow
+  (Purchase Order → Goods Receipt → Invoice Receipt → Clear Invoice)
+- **Feature Engineering:** Three feature tables built for two predictive
+  analyses (Notebook 5):
+  - Part 1: target `gr_to_clear_days` (Goods Receipt → Clear Invoice in
+    days, continuous), similar to
+    [Rząd et al. (2019)](https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-2.pdf);
+    prediction point restricted to information known as-of-Goods-Receipt
+  - Part 2: target No Award / Bronze / Silver+ (3-class), based on
+    `ir_to_clear_days` (Invoice Receipt → Clear Invoice in days); tiers
+    are adapted from the UK's
+    [Fair Payment Code](https://www.smallbusinesscommissioner.gov.uk/fpc/code-criteria/),
+    with the Silver tier's small-business sub-criterion replaced by a
+    stricter 90%-within-30-days threshold and Silver merged with Gold
+    into Silver+ to resolve a small-sample problem
+- **Machine Learning:** Two predictive analyses (Notebook 6) — Part 1:
+  case-level throughput prediction (champion model: XGBoost,
+  Optuna-tuned, tracked in W&B), cross-validated against
+  [Rząd et al. (2019)](https://icpmconference.org/2019/wp-content/uploads/sites/6/2019/07/BPI-Challenge-Submission-2.pdf);
+  and Part 2: vendor Award tier prediction, using separate models for
+  existing vendors (Logistic Regression, Decision Tree, both logged on
+  W&B) and new/thin-history vendors (champion model: Optuna-tuned Random
+  Forest, logged on W&B)
+- **Explainability:** SHAP for global and individual-case feature
+  importance, complemented by a dtreeviz visualization of a
+  representative decision tree for structural interpretability, applied
+  to both champion models
+
 ## Planned Extensions
 
 These extensions are committed and will be completed — the open question
