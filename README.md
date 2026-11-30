@@ -41,7 +41,7 @@ Process mining and machine learning applied to a SAP procurement dataset of a la
 
 ## Project Overview
 
-This project applies process mining and predictive modeling to a real-world SAP procurement event log provided by [BPI Challenge 2019](https://icpmconference.org/2019/icpm-2019/contests-challenges/bpi-challenge-2019/), covering the full pipeline from process discovery to a deployable prediction tool. The analysis follows the three classical process mining stages — **process discovery**, **conformance checking** and **process enhancement** — and finally extends enhancement into **predictive process monitoring** using machine learning.
+This project applies process mining and predictive modeling to a real-world SAP procurement event log provided by [BPI Challenge 2019](https://icpmconference.org/2019/icpm-2019/contests-challenges/bpi-challenge-2019/), covering the full pipeline from process discovery to predictive models and a Power BI monitoring prototype. The analysis follows the three classical process mining stages — **process discovery**, **conformance checking** and **process enhancement** — extends enhancement into **predictive process monitoring** using machine learning and adds the **resource** and **object-centric** perspectives as extensions.
 
 **Key steps:**
 1. Load and clean the BPI 2019 event log (Notebook 1)
@@ -49,15 +49,18 @@ This project applies process mining and predictive modeling to a real-world SAP 
 3. Conformance checking — identify deviations from the ideal process flow (Notebook 3)
 4. Process enhancement — bottleneck and delay analysis using timestamp data (Notebook 4)
 5. Feature engineering for delay and vendor-reliability prediction (Notebook 5)
-6. Train and tune three predictive models — case-level throughput prediction (Part 1) and vendor Award tier prediction for existing and new vendors (Part 2, Models A & B) — using scikit-learn, XGBoost and Optuna, tracked with Weights & Biases (W&B) (Notebook 6)
+6. Train and tune three predictive models — case-level throughput prediction (Part 1) and vendor Award tier prediction for existing and new vendors (Part 2, Models A & B) (Notebook 6)
 7. Explain model predictions with SHAP and dtreeviz (Notebook 7)
+8. Social network analysis — handover networks, human vs. automated resources and workload effects (Notebook 8)
+9. Object-centric process mining — goods receipt and invoice objects in OCEL 2.0, cross-checked with OCPQ (Notebook 9)
+10. Power BI reporting — prepare the data model (Notebook 10) and build the main report and process map in Power BI Desktop
 
 ## Business Problem
 
 The dataset originates from the [BPI Challenge 2019](https://icpmconference.org/2019/icpm-2019/contests-challenges/bpi-challenge-2019/): 
 a large multinational company headquartered in the Netherlands, operating in the coatings and paints industry across 60 subsidiaries, submitted its purchase order handling process for investigation. The process owner's motivation was **compliance** — understanding not just how the process runs, but also where and how severely it deviates from expectation.
 
-This project follows the three original questions posed by the BPI Challenge, extended with a predictive layer:
+This project follows the three original questions posed by the BPI Challenge, extended with a predictive layer and two analytical extensions:
 
 1. **Process discovery:** Is there a collection of process models that together properly describe the process captured in this data? (The challenge itself identifies at least four underlying flow types — 3-way matching with GR-based invoicing, 3-way matching without, 2-way matching and consignment.)
 2. **Throughput analysis (enhancement):** What is the throughput of the invoicing process — the time between goods receipt, invoice receipt and payment (invoice clearing) — including matching the correct goods receipts to invoices when a single line item has several of each?
@@ -65,6 +68,7 @@ This project follows the three original questions posed by the BPI Challenge, ex
 4. **Prediction (this project's extension):** Based on the findings in sections 1-3, three predictive models were developed addressing throughput and vendors' performance:
    - Part 1 — Case-Level Throughput Prediction: How long will a specific case take to clear?
    - Part 2 — Vendor Award Prediction: How reliable is an existing vendor (Model A; vendor-level) or a new vendor (Model B; order-level)? 
+5. **Resource and object perspectives (this project's extensions):** Who hands work to whom and does the recorder affect delays (social network analysis)? How do multiple goods receipts and invoices per item relate to delays and how long does an invoice wait for its goods receipt at object level (object-centric process mining, which also addresses the matching problem in question 2)? The results are brought together in two Power BI reports and prioritized in a PICK chart of recommended actions.
 
 ## Dataset
 
