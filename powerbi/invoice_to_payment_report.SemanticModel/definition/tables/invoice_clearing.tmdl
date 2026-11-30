@@ -1,0 +1,66 @@
+table invoice_clearing
+	lineageTag: 05f5b3a7-8b2f-47c2-875b-01b2cbf678b1
+
+	column invoice_id
+		dataType: string
+		lineageTag: 82b56324-bd00-4e6f-9629-ec71899080d6
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column case_id
+		dataType: string
+		isHidden
+		lineageTag: a7b3c378-56cd-4d55-b64f-03d5034c9f2f
+		summarizeBy: none
+		sourceColumn: case_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column recorder
+		dataType: string
+		isHidden
+		lineageTag: a79907f2-8531-48fb-abc0-ec892bb47636
+		summarizeBy: none
+		sourceColumn: recorder
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_id
+		dataType: string
+		isHidden
+		lineageTag: db61f2bc-18ef-4d7c-990a-749f86144e6b
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column clear_days
+		dataType: double
+		lineageTag: 128cf455-5747-4736-b900-e5ff34ea8332
+		summarizeBy: none
+		sourceColumn: clear_days
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition invoice_clearing = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadParquet("invoice_clearing")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

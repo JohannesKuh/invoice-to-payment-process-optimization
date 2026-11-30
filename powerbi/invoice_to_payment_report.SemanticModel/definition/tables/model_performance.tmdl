@@ -1,0 +1,132 @@
+table model_performance
+	lineageTag: b083d995-0612-4d71-808d-6e12dec13098
+
+	column task
+		dataType: string
+		lineageTag: bab5d3b9-b83d-49a8-b53e-832b4400d498
+		summarizeBy: none
+		sourceColumn: task
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: 8e887682-6078-4553-8a2c-4b1fb64e8914
+		summarizeBy: none
+		sourceColumn: model
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column run
+		dataType: string
+		lineageTag: 5944f058-02fd-492c-b11d-33f3cf5eb790
+		summarizeBy: none
+		sourceColumn: run
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column metric
+		dataType: string
+		lineageTag: ed0d1de2-0db0-46f8-8fcb-799efcf2b16b
+		summarizeBy: none
+		sourceColumn: metric
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		formatString: 0.00
+		lineageTag: 5ade485a-2426-4d40-9b8d-e7a40ce4891a
+		summarizeBy: none
+		sourceColumn: value
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column 'Metric Label' =
+			
+			SWITCH (
+			    model_performance[metric],
+			    "test_rmse", "RMSE",
+			    "test_mae", "MAE",
+			    "test_r2", "R²",
+			    "cv_macro_f1_mean", "F1 (CV)",
+			    "cv_macro_f1_std", "F1 std",
+			    "test_macro_f1", "F1 (test)",
+			    model_performance[metric]
+			)
+		lineageTag: 3492ec5f-fbb1-4278-8a93-dd889c4287ee
+		summarizeBy: none
+		sortByColumn: 'Metric Order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Metric Order' =
+			
+			SWITCH (
+			    model_performance[metric],
+			    "test_rmse", 1, "test_mae", 2, "test_r2", 3,
+			    "cv_macro_f1_mean", 4, "cv_macro_f1_std", 5, "test_macro_f1", 6,
+			    9
+			)
+		formatString: 0
+		lineageTag: 51f526dc-cdb6-40bb-97c8-bca657ee2483
+		summarizeBy: sum
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Task Label' =
+			
+			SWITCH (
+			    model_performance[task],
+			    "Part 1: clearing-time regression", "Part 1: clearing time",
+			    "Part 2: Model A (existing vendors)", "Part 2A: existing vendors",
+			    "Part 2: Model B (new vendors)", "Part 2B: new vendors",
+			    model_performance[task]
+			)
+		lineageTag: a7138c30-f385-4be0-9af9-29234a266451
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Model Label' =
+			
+			SWITCH (
+			    model_performance[model],
+			    "XGBoost (champion)", "XGBoost ★",
+			    "Random forest (champion)", "Random forest ★",
+			    "Logistic regression", "Log. regression",
+			    model_performance[model]
+			)
+		lineageTag: 8c6989a5-2e66-4df6-aee2-01e06567ddaf
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition model_performance = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadParquet("model_performance")
+				in
+				    Source
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

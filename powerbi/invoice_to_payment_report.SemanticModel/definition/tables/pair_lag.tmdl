@@ -1,0 +1,74 @@
+table pair_lag
+	lineageTag: b51de7d7-bbe8-4999-9d11-03e18c789cc0
+
+	column goods_receipt_id
+		dataType: string
+		lineageTag: 5c8b60d3-0b27-4b96-9788-9416055375a6
+		summarizeBy: none
+		sourceColumn: goods_receipt_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column invoice_id
+		dataType: string
+		lineageTag: 89ce1644-2ca7-4392-bcae-40fe9384dfa5
+		summarizeBy: none
+		sourceColumn: invoice_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column case_id
+		dataType: string
+		isHidden
+		lineageTag: e7210c50-a21c-4290-b437-ba88afe18504
+		summarizeBy: none
+		sourceColumn: case_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_category
+		dataType: string
+		isHidden
+		lineageTag: 23acbd89-6130-4b63-9124-caef2ccc4f14
+		summarizeBy: none
+		sourceColumn: item_category
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_id
+		dataType: string
+		isHidden
+		lineageTag: f94dc108-2536-41d7-8b12-345405e533f2
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column lag_days
+		dataType: double
+		lineageTag: 3beaa0e6-a68a-43b6-bf17-736b30f918f0
+		summarizeBy: none
+		sourceColumn: lag_days
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition pair_lag = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadParquet("pair_lag")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

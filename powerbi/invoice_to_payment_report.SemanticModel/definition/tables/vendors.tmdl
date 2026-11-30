@@ -1,0 +1,252 @@
+table vendors
+	lineageTag: 0d9fe8c2-c2ec-4ce1-b42b-7bc325ea2d2d
+
+	column vendor_id
+		dataType: string
+		lineageTag: 01ad8107-426b-4268-80bd-52926584aee3
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_name
+		dataType: string
+		lineageTag: 358f97cf-c39f-49f7-8744-b7bcc8bb35ec
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column rq1_items
+		dataType: double
+		lineageTag: cd0f9ad2-feb5-4ea7-b319-9b4a706f4041
+		summarizeBy: none
+		sourceColumn: rq1_items
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column main_flow_items
+		dataType: double
+		lineageTag: fd0b2990-5475-40de-8781-c9b9c96eca1c
+		summarizeBy: none
+		sourceColumn: main_flow_items
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column de_jure_pct
+		dataType: double
+		lineageTag: 537a42d1-d97a-408b-a3b4-3390ed1e3eaa
+		summarizeBy: none
+		sourceColumn: de_jure_pct
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column de_facto_pct
+		dataType: double
+		lineageTag: a39cdfac-b72f-4e1e-8f30-90aca99aadae
+		summarizeBy: none
+		sourceColumn: de_facto_pct
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column value_change_pct
+		dataType: double
+		lineageTag: 7ec9e4d0-aa63-4e1f-b0b0-e0c3af64adf0
+		summarizeBy: none
+		sourceColumn: value_change_pct
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column median_lag_days
+		dataType: double
+		lineageTag: ddc28570-0ba3-4510-912f-6fea0be66a94
+		summarizeBy: none
+		sourceColumn: median_lag_days
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column items_with_lag
+		dataType: double
+		lineageTag: 371ca123-6b0f-410c-a3d2-70830069bba8
+		summarizeBy: none
+		sourceColumn: items_with_lag
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column median_clear_days
+		dataType: double
+		lineageTag: 956d9841-4a94-40b0-acca-d71ed96e467b
+		summarizeBy: none
+		sourceColumn: median_clear_days
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vendor_segment
+		dataType: string
+		lineageTag: e06048db-b94a-4ae6-bcf7-a775b81f4cd1
+		summarizeBy: none
+		sourceColumn: vendor_segment
+
+		annotation SummarizationSetBy = Automatic
+
+	column share_mult3plus
+		dataType: double
+		lineageTag: 0b7928b2-86ae-4341-8136-d56d2f062980
+		summarizeBy: none
+		sourceColumn: share_mult3plus
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share_more_invoices
+		dataType: double
+		lineageTag: 9983da2a-d1c5-453d-b821-6d2b37b252fe
+		summarizeBy: none
+		sourceColumn: share_more_invoices
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share_ses
+		dataType: double
+		lineageTag: 595b0415-1bf3-438c-8825-5441992552e7
+		summarizeBy: none
+		sourceColumn: share_ses
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column vendor_tier_detail
+		dataType: string
+		lineageTag: c373ea08-61a7-43f5-a2c2-733ff4d9e06e
+		summarizeBy: none
+		sourceColumn: vendor_tier_detail
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_a_tier_logreg
+		dataType: string
+		lineageTag: a07fe5fc-dffd-4ae4-85d6-dc58a50d731b
+		summarizeBy: none
+		sourceColumn: model_a_tier_logreg
+
+		annotation SummarizationSetBy = Automatic
+
+	column model_a_tier_dt
+		dataType: string
+		lineageTag: b51f625d-54d4-4153-ba90-022059b007ab
+		summarizeBy: none
+		sourceColumn: model_a_tier_dt
+
+		annotation SummarizationSetBy = Automatic
+
+	column models_agree
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: eb6536f2-6d39-4088-8c82-42aa78a698e3
+		summarizeBy: none
+		sourceColumn: models_agree
+
+		annotation SummarizationSetBy = Automatic
+
+	column award_tier
+		dataType: string
+		lineageTag: 2649153a-976c-4919-b015-423e1719e672
+		summarizeBy: none
+		sourceColumn: award_tier
+
+		annotation SummarizationSetBy = Automatic
+
+	column tier_status
+		dataType: string
+		lineageTag: 67488049-8098-4fbe-a517-3b541bd36fc2
+		summarizeBy: none
+		sourceColumn: tier_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Award Tier Label' =
+			
+			IF ( ISBLANK ( vendors[award_tier] ) || vendors[award_tier] = "", "Not rated", vendors[award_tier] )
+		lineageTag: 95314c3e-28b7-4490-b8f6-6dbc1c737798
+		summarizeBy: none
+		sortByColumn: 'Award Tier Order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Award Tier Order' =
+			
+			SWITCH ( vendors[award_tier], "Silver+", 1, "Bronze", 2, "No Award", 3, 4 )
+		isHidden
+		formatString: 0
+		lineageTag: 793daf20-fcb9-48c5-a73f-55a5b8d7e35a
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Segment Label' =
+			
+			IF ( vendors[vendor_segment] = "not segmented (< 30 RQ1 items)", "not segmented", vendors[vendor_segment] )
+		lineageTag: d729e056-fb8e-4f49-abf8-fb620adde1c5
+		summarizeBy: none
+		sortByColumn: 'Segment Order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Segment Order' =
+			
+			SWITCH (
+			    vendors[vendor_segment],
+			    "mainly one-to-one", 1,
+			    "high multiplicity", 2,
+			    "invoice surplus", 3,
+			    "service", 4,
+			    5
+			)
+		isHidden
+		formatString: 0
+		lineageTag: 471d8871-91a3-4087-a422-20c5b53b33c9
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	partition vendors = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadParquet("vendors"),
+				    #"Filtered Rows" = Table.SelectRows(Source, each true)
+				in
+				    #"Filtered Rows"
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

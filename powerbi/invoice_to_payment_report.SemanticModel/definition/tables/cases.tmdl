@@ -1,0 +1,511 @@
+table cases
+	lineageTag: f79d8c8c-b5a6-41c3-9a76-cd90beae4d19
+
+	column case_id
+		dataType: string
+		lineageTag: a8679d76-725e-4ea0-8527-766ceac90804
+		summarizeBy: none
+		sourceColumn: case_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_id
+		dataType: string
+		isHidden
+		lineageTag: 3e6f54a0-0f3c-4ea9-ac82-467b8eec8817
+		summarizeBy: none
+		sourceColumn: vendor_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column vendor_name
+		dataType: string
+		lineageTag: 241f8bc2-6e72-434c-951c-7c7b05a19c52
+		summarizeBy: none
+		sourceColumn: vendor_name
+
+		annotation SummarizationSetBy = Automatic
+
+	column purchasing_document
+		dataType: string
+		lineageTag: 75b81cf3-e1dd-4d58-aa1a-b44c41ca9425
+		summarizeBy: none
+		sourceColumn: purchasing_document
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_type
+		dataType: string
+		lineageTag: 96e09c7d-f7e2-4933-9def-7974c5ceb3c0
+		summarizeBy: none
+		sourceColumn: item_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column item_category
+		dataType: string
+		lineageTag: 61a63e4d-5d59-49ef-8cc2-ede75aba41c0
+		summarizeBy: none
+		sourceColumn: item_category
+
+		annotation SummarizationSetBy = Automatic
+
+	column document_type
+		dataType: string
+		lineageTag: 30e790f8-abdf-454b-bfb2-a7fa449033ca
+		summarizeBy: none
+		sourceColumn: document_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend_area
+		dataType: string
+		lineageTag: 6a7014c1-ad8a-47d1-88d2-8ffdddda4556
+		summarizeBy: none
+		sourceColumn: spend_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column sub_spend_area
+		dataType: string
+		lineageTag: 5b203fad-4086-4a8d-86dc-4cdd9bf15ff6
+		summarizeBy: none
+		sourceColumn: sub_spend_area
+
+		annotation SummarizationSetBy = Automatic
+
+	column spend_classification
+		dataType: string
+		lineageTag: 0fa5b704-e62e-4938-9553-a2ddd3ad3e12
+		summarizeBy: none
+		sourceColumn: spend_classification
+
+		annotation SummarizationSetBy = Automatic
+
+	column company
+		dataType: string
+		lineageTag: 5b5d9172-e460-4b20-944f-55c2190c74a6
+		summarizeBy: none
+		sourceColumn: company
+
+		annotation SummarizationSetBy = Automatic
+
+	column gr_based_inv_verif
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1794419a-e98d-4a7d-8aef-7fffc1d32582
+		summarizeBy: none
+		sourceColumn: gr_based_inv_verif
+
+		annotation SummarizationSetBy = Automatic
+
+	column goods_receipt_flag
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 974da77a-5640-4f67-b2e1-0fcb46c614ce
+		summarizeBy: none
+		sourceColumn: goods_receipt_flag
+
+		annotation SummarizationSetBy = Automatic
+
+	column order_value
+		dataType: double
+		lineageTag: 9c97f057-04f8-4f0c-89b7-e315a3958c03
+		summarizeBy: none
+		sourceColumn: order_value
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column start
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 0d43934f-2a95-45dc-bc87-b0f2528d6938
+		summarizeBy: none
+		sourceColumn: start
+
+		annotation SummarizationSetBy = Automatic
+
+	column end
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: c9304252-1fab-4dee-b27d-869f49fd75fb
+		summarizeBy: none
+		sourceColumn: end
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_events
+		dataType: int64
+		formatString: 0
+		lineageTag: e90e7391-e6a6-48c3-b5d1-f683873426ed
+		summarizeBy: none
+		sourceColumn: n_events
+
+		annotation SummarizationSetBy = User
+
+	column throughput_days
+		dataType: double
+		lineageTag: bdb43362-0421-47fc-a919-b1d935643d46
+		summarizeBy: none
+		sourceColumn: throughput_days
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column is_cleared
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 256c455f-a6fb-4350-a498-106a12f7fd73
+		summarizeBy: none
+		sourceColumn: is_cleared
+
+		annotation SummarizationSetBy = Automatic
+
+	column fitness_de_jure
+		dataType: double
+		lineageTag: 22795fde-c313-44b8-9f0a-5b39f0c83cd5
+		summarizeBy: none
+		sourceColumn: fitness_de_jure
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column fitness_de_facto
+		dataType: double
+		lineageTag: e09fb55f-d103-40c7-9007-e809a6253bea
+		summarizeBy: none
+		sourceColumn: fitness_de_facto
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column dev_de_jure
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 457c9298-9be2-449f-a991-017ea5488dc8
+		summarizeBy: none
+		sourceColumn: dev_de_jure
+
+		annotation SummarizationSetBy = Automatic
+
+	column dev_de_facto
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: f0233dd8-ac66-4aeb-a63d-1d7beb3e0646
+		summarizeBy: none
+		sourceColumn: dev_de_facto
+
+		annotation SummarizationSetBy = Automatic
+
+	column n_gr
+		dataType: double
+		lineageTag: 024e3752-d7e4-4d00-afee-4e73fe4c30b2
+		summarizeBy: none
+		sourceColumn: n_gr
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column n_inv
+		dataType: double
+		lineageTag: 10b70a86-4efe-43cb-8dff-1e1f709f313c
+		summarizeBy: none
+		sourceColumn: n_inv
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column multiplicity
+		dataType: double
+		lineageTag: 1c0c69a9-cdfb-4dbe-9903-a493d44d3ce3
+		summarizeBy: none
+		sourceColumn: multiplicity
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column mult_group
+		dataType: string
+		lineageTag: 7d268c59-06a2-4649-9a31-a4ec77552d15
+		summarizeBy: none
+		sourceColumn: mult_group
+
+		annotation SummarizationSetBy = Automatic
+
+	column imbalance_direction
+		dataType: string
+		lineageTag: 2cce726b-9f79-4b36-b993-28e132b94058
+		summarizeBy: none
+		sourceColumn: imbalance_direction
+
+		annotation SummarizationSetBy = Automatic
+
+	column has_service_entry_sheets
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 353f8ed5-6785-4047-b85b-79739536d700
+		summarizeBy: none
+		sourceColumn: has_service_entry_sheets
+
+		annotation SummarizationSetBy = Automatic
+
+	column is_srm_case
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 9e5c22c4-494c-4cd5-9ab4-feb419bccd90
+		summarizeBy: none
+		sourceColumn: is_srm_case
+
+		annotation SummarizationSetBy = Automatic
+
+	column gr_to_ir_days
+		dataType: double
+		lineageTag: a8f5b37a-46b5-4502-bf28-b01e8d6e3f77
+		summarizeBy: none
+		sourceColumn: gr_to_ir_days
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ir_to_clear_days
+		dataType: double
+		lineageTag: f4a4c3af-6283-4c27-91e6-ba9559cf0928
+		summarizeBy: none
+		sourceColumn: ir_to_clear_days
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+		annotation __PBI_SemanticLinks = [{"LinkTarget":{"TableName":"cases","TableItemName":"ir_to_clear_days (bins)","ObjectType":4},"LinkType":"UsedInGroup"}]
+
+	column gr_to_clear_days
+		dataType: double
+		lineageTag: 48dd2b9d-eaad-4c03-89c0-09cdc3ef2c1e
+		summarizeBy: none
+		sourceColumn: gr_to_clear_days
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column rule_po_gr_checked
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8636f03e-04c1-42c4-8e93-443c9a2f1445
+		summarizeBy: none
+		sourceColumn: rule_po_gr_checked
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_po_gr_violated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 2950bd50-8874-454f-8420-03d26ed545a2
+		summarizeBy: none
+		sourceColumn: rule_po_gr_violated
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_gr_ir_checked
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 67f462c4-5756-4770-ba91-472ea50c7b57
+		summarizeBy: none
+		sourceColumn: rule_gr_ir_checked
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_gr_ir_violated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 7a8f55f5-5fe2-4dbc-a95f-81642a7520e0
+		summarizeBy: none
+		sourceColumn: rule_gr_ir_violated
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_ir_clear_checked
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 26fe9b96-5647-46a4-81b9-ffc737066ac0
+		summarizeBy: none
+		sourceColumn: rule_ir_clear_checked
+
+		annotation SummarizationSetBy = Automatic
+
+	column rule_ir_clear_violated
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 171f9976-23ab-489f-866c-6f15324a1478
+		summarizeBy: none
+		sourceColumn: rule_ir_clear_violated
+
+		annotation SummarizationSetBy = Automatic
+
+	column variant_id
+		dataType: string
+		isHidden
+		lineageTag: 843beeb9-7c4d-41c5-9910-de92a5cb19c0
+		summarizeBy: none
+		sourceColumn: variant_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column variant_rank
+		dataType: int64
+		isHidden
+		formatString: 0
+		lineageTag: 3b7891ba-d8ca-4219-8b75-eead143ec8a5
+		summarizeBy: none
+		sourceColumn: variant_rank
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+	column 'Start Date' = DATE ( YEAR ( 'cases'[start] ), MONTH ( 'cases'[start] ), DAY ( 'cases'[start] ) )
+		isHidden
+		formatString: General Date
+		lineageTag: 41910d3a-69f5-4d9f-b19d-a97c896f17a5
+		summarizeBy: none
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'ir_to_clear_days (bins)' =
+			IF(
+				ISBLANK('cases'[ir_to_clear_days]),
+				BLANK(),
+				IF(
+					'cases'[ir_to_clear_days] >= 0,
+					ROUNDDOWN('cases'[ir_to_clear_days] / 10, 0) * 10,
+					ROUNDUP('cases'[ir_to_clear_days] / 10, 0) * 10
+				)
+			)
+		lineageTag: 7eb8c13e-3b7a-4521-b2a5-f57fa8c91f9b
+		summarizeBy: none
+
+		extendedProperty GroupingMetadata =
+				{
+				  "version": 0,
+				  "groupedColumns": [
+				    {
+				      "Column": {
+				        "Expression": {
+				          "SourceRef": {
+				            "Entity": "cases"
+				          }
+				        },
+				        "Property": "ir_to_clear_days"
+				      }
+				    }
+				  ],
+				  "binningMetadata": {
+				    "binSize": {
+				      "value": 10.0,
+				      "unit": 0
+				    }
+				  }
+				}
+
+		annotation GroupingDesignState = {"Version":0,"Sources":[{"Name":"c","Entity":"cases"}],"GroupedColumns":[{"Column":{"Expression":{"SourceRef":{"Source":"c"}},"Property":"ir_to_clear_days"}}],"BinItem":{"Expression":{"Floor":{"Expression":{"Column":{"Expression":{"SourceRef":{"Source":"c"}},"Property":"ir_to_clear_days"}},"Size":10.0}}}}
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Item Multiplicity' =
+			
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( 'cases'[mult_group] ), "No GR–invoice pair",
+			    'cases'[n_gr] + 'cases'[n_inv] = 2, "1:1",
+			    'cases'[n_gr] + 'cases'[n_inv] <= 4, "3–4 documents",
+			    "5+ documents"
+			)
+		lineageTag: f89f539a-9087-49ab-b4b4-9cbe0115c453
+		summarizeBy: none
+		sortByColumn: 'Item Multiplicity Order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Item Multiplicity Order' =
+			
+			SWITCH (
+			    TRUE (),
+			    ISBLANK ( 'cases'[mult_group] ), 4,
+			    'cases'[n_gr] + 'cases'[n_inv] = 2, 1,
+			    'cases'[n_gr] + 'cases'[n_inv] <= 4, 2,
+			    3
+			)
+		isHidden
+		formatString: 0
+		lineageTag: 96f21ab1-e48d-4909-8b74-583fb4987c2e
+		summarizeBy: sum
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column median_clear_days
+		dataType: double
+		lineageTag: 3ef00811-62b8-4d75-8a46-f171051a00bd
+		summarizeBy: none
+		sourceColumn: median_clear_days
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column median_lag_days
+		dataType: double
+		lineageTag: 39a65024-c41d-47ef-8473-027cc9e1d6cd
+		summarizeBy: none
+		sourceColumn: median_lag_days
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column 'Invoicing Type' =
+			
+			SWITCH (
+			    'cases'[item_category],
+			    "3-way match, invoice before GR", "Invoice before GR",
+			    "3-way match, invoice after GR", "Invoice after GR",
+			    'cases'[item_category]
+			)
+		lineageTag: 5e22d5d0-b99a-4421-8ecf-795eecaa4e36
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition cases = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadParquet("cases")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

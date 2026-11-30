@@ -1,0 +1,564 @@
+table *Measures
+	lineageTag: b89b8ae8-d8fc-4701-8882-22dd2a1978fe
+
+	measure Items = COUNTROWS ( 'cases' )
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: 17ae1adb-b8ae-4a3f-8bd9-bd960f6fff18
+
+	measure Events = COUNTROWS ( events )
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: d70652b3-a260-4c3c-9f90-a6c9d77478fc
+
+	measure 'Cleared Items' = CALCULATE ( [Items], 'cases'[is_cleared] = TRUE () )
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: 15039de8-da43-4aa9-bb7c-f8ea061f9445
+
+	measure 'Cleared Share' = DIVIDE ( [Cleared Items], [Items] )
+		formatString: #,0.0\ %;-#,0.0\ %;#,0.0\ %
+		displayFolder: 01 Volume
+		lineageTag: 97fdaa9a-060c-49a4-8e5d-b29f39405493
+
+	measure 'Items excl. SRM' = CALCULATE ( [Items], 'cases'[is_srm_case] = FALSE () )
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: 45cec79b-c90b-4721-989c-a662ab08119d
+
+	measure 'Events excl. SRM' = CALCULATE ( [Events], 'cases'[is_srm_case] = FALSE () )
+		formatString: #,0
+		displayFolder: 01 Volume
+		lineageTag: 261552f3-68ff-4c54-a131-6c7c77d27e0f
+
+	measure 'Median Case Duration Days' = MEDIAN ( 'cases'[throughput_days] )
+		formatString: 0.0" days"
+		displayFolder: 02 Throughput
+		lineageTag: 4d9c327a-8f55-40d1-930e-d859576372aa
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Median GR to Clearing' = MEDIAN( 'cases'[gr_to_clear_days] )
+		formatString: 0.0" days"
+		displayFolder: 02 Throughput
+		lineageTag: 90743d4e-9c6a-4889-a481-9b80df59b689
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Median GR to Invoice' = MEDIAN ( 'cases'[gr_to_ir_days] )
+		formatString: 0.0" days"
+		displayFolder: 02 Throughput
+		lineageTag: 5a2e45f5-e761-4377-81dd-8d54a05c47f2
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Median Invoice to Clearing' = MEDIAN ( 'cases'[ir_to_clear_days] )
+		formatString: 0.0" days"
+		displayFolder: 02 Throughput
+		lineageTag: a520364f-8a40-4a7d-bb8b-7d067ab62edb
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Items with IR to Clearing' =
+			
+			CALCULATE ( [Items], NOT ISBLANK ( 'cases'[ir_to_clear_days] ) )
+		formatString: #,0
+		displayFolder: 03 Payment
+		lineageTag: 5327964e-2cfd-478f-b130-5f66214a82f4
+
+	measure 'Paid within 30 Days %' =
+			
+			DIVIDE (
+			    CALCULATE ( [Items], 'cases'[ir_to_clear_days] <= 30, NOT ISBLANK ( 'cases'[ir_to_clear_days] ) ),
+			    [Items with IR to Clearing]
+			)
+		formatString: 0.0%
+		displayFolder: 03 Payment
+		lineageTag: 5a3c804e-2f8a-439c-9f9b-c15139859321
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Paid within 60 Days %' =
+			
+			DIVIDE (
+			    CALCULATE ( [Items], 'cases'[ir_to_clear_days] <= 60, NOT ISBLANK ( 'cases'[ir_to_clear_days] ) ),
+			    [Items with IR to Clearing]
+			)
+		formatString: 0.0%
+		displayFolder: 03 Payment
+		lineageTag: 2f9dddcb-f5a8-4219-afee-3b386a42be22
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Violation Rate IR to Clearing' =
+			
+			DIVIDE (
+			    CALCULATE ( [Items], 'cases'[rule_ir_clear_violated] = TRUE () ),
+			    CALCULATE ( [Items], 'cases'[rule_ir_clear_checked] = TRUE () )
+			)
+		formatString: 0.0%
+		displayFolder: 04 Conformance
+		lineageTag: 41d8d2d3-d580-409e-b578-16d999f6a231
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure Variants = DISTINCTCOUNT ( 'cases'[variant_id] )
+		formatString: #,0
+		displayFolder: 05 Variants
+		lineageTag: ec29482e-e59a-498d-bec5-fec73f93476c
+
+	measure 'Target Rate' = 0.95
+		displayFolder: 03 Payment
+		lineageTag: fe8bd977-f326-4dc2-9351-dc5d181bc9dc
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gap 30 Days' = [Paid within 30 Days %] - [Target Rate]
+		displayFolder: 03 Payment
+		lineageTag: 10fe727e-3c75-4ee5-9200-11853ffb029e
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gap 60 Days' = [Paid within 60 Days %] - [Target Rate]
+		displayFolder: 03 Payment
+		lineageTag: 07924ace-dfd9-4025-bb10-dbad9ba95b14
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'Gap 30 Days Label' =
+			
+			VAR g = [Gap 30 Days] * 100
+			RETURN IF ( g < 0, "▼ ", "▲ " ) & FORMAT ( ABS ( g ), "0.0" ) & IF ( g < 0, " pp below", " pp above" ) & " 95% target"
+		displayFolder: 03 Payment\Labels
+		lineageTag: 209b7548-971c-4f2b-ae94-e868a366364f
+
+	measure 'Gap 60 Days Label' =
+			
+			VAR g = [Gap 60 Days] * 100
+			RETURN IF ( g < 0, "▼ ", "▲ " ) & FORMAT ( ABS ( g ), "0.0" ) & IF ( g < 0, " pp below", " pp above" ) & " 95% target"
+		displayFolder: 03 Payment\Labels
+		lineageTag: cfaf1775-8d8a-49c7-8762-262c8f4c0841
+
+	measure 'IR to Clearing Days Label' =
+			
+			VAR d = [IR to Clearing Days above 30]
+			RETURN IF ( d > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0.0" ) & IF ( d > 0, " days above", " days below" ) & " the 30-day line"
+		displayFolder: 02 Throughput
+		lineageTag: 56229be5-f59f-4e72-ad6e-f9840360e3c1
+
+	measure 'IR to Clearing Days above 30' = [Median Invoice to Clearing] - 30
+		displayFolder: 02 Throughput
+		lineageTag: 99787dcb-f88d-431b-8732-25ddc8271972
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GR to Clearing Days above 60' = [Median GR to Clearing] - 60
+		displayFolder: 02 Throughput\Labels
+		lineageTag: d8760865-e867-4a35-afa5-409fbbc250f8
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	measure 'GR to Clearing Days Label' =
+			
+			VAR d = [GR to Clearing Days above 60]
+			RETURN IF ( d > 0, "▲ ", "▼ " ) & FORMAT ( ABS ( d ), "0.0" ) & IF ( d > 0, " days above", " days below" ) & " the 60-day line"
+		displayFolder: 02 Throughput\Labels
+		lineageTag: 7fe9a4b7-f465-4a8b-b12c-bea07bc48271
+
+	measure 'Net Worth' = SUM ( 'cases'[order_value] )
+		formatString: "€"\ #,0.0;-"€"\ #,0.0;"€"\ #,0.0
+		displayFolder: 01 Volume
+		lineageTag: 26ad783e-36ed-402a-b3b2-c68e44363106
+
+	measure 'Item Share %' =
+			
+			DIVIDE ( [Items], CALCULATE ( [Items], ALLSELECTED ( 'cases'[item_category], 'cases'[Invoicing Type] ) ) )
+		formatString: 0.0%
+		displayFolder: 01 Volume
+		lineageTag: 6f336687-75f7-4187-8a01-ab03072acd73
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Net Worth Share %' =
+			
+			DIVIDE ( [Net Worth], CALCULATE ( [Net Worth], ALLSELECTED ( 'cases'[item_category], 'cases'[Invoicing Type] ) ) )
+		formatString: 0.0%
+		displayFolder: 01 Volume
+		lineageTag: ff155be0-e2d3-4121-bce6-1da071f1762e
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Top 5 Variant Share %' =
+			
+			VAR top5 = TOPN ( 5, VALUES ( 'cases'[variant_id] ), [Items] )
+			RETURN DIVIDE ( CALCULATE ( [Items], top5 ), [Items] )
+		formatString: 0.0%
+		displayFolder: 05 Variants
+		lineageTag: 51a51e18-93ea-426b-940d-5d58d6f0cb5a
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Single-item Variant Share %' =
+			
+			VAR v = ADDCOLUMNS ( VALUES ( 'cases'[variant_id] ), "@items", [Items] )
+			RETURN DIVIDE ( COUNTROWS ( FILTER ( v, [@items] = 1 ) ), COUNTROWS ( v ) )
+		formatString: 0.0%
+		displayFolder: 05 Variants
+		lineageTag: 02bdee70-76e5-4c15-86a7-d86132dbad99
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Median Events per Item' = MEDIAN ( 'cases'[n_events] )
+		formatString: 0
+		displayFolder: 01 Volume
+		lineageTag: 4d1a0534-374b-4859-8bd2-dfd4d185eb4f
+
+	measure 'Single-item Variants' =
+			
+			VAR v = ADDCOLUMNS ( VALUES ( 'cases'[variant_id] ), "@items", [Items] )
+			RETURN COUNTROWS ( FILTER ( v, [@items] = 1 ) )
+		formatString: 0
+		displayFolder: 05 Variants\Labels
+		lineageTag: 3e3dc924-7658-42d1-9072-b30851a53fb9
+
+	measure 'Variants Label' = "for " & FORMAT ( [Items], "#,0" ) & " items"
+		displayFolder: 05 Variants\Labels
+		lineageTag: 2bfa3a10-00d9-4a7c-9a80-70dff3d87588
+
+	measure 'Top 5 Label' = "of items in the top 5 variants"
+		displayFolder: 05 Variants\Labels
+		lineageTag: 0351a0ee-7753-4e70-b480-689265b10760
+
+	measure 'Single-item Label' = FORMAT ( [Single-item Variants], "#,0" ) & " of " & FORMAT ( [Variants], "#,0" ) & " occur once"
+		displayFolder: 05 Variants\Labels
+		lineageTag: 758aa2c8-24ed-4718-9a61-0aa8c790fe97
+
+	measure 'Median Events Label' = "median per item"
+		displayFolder: 01 Volume\Labels
+		lineageTag: 4e92f6ac-cd60-40e1-aa1c-05f6c84170db
+
+	measure 'Variant Share %' =
+			
+			DIVIDE ( [Items], CALCULATE ( [Items], REMOVEFILTERS ( variants ) ) )
+		formatString: 0.0%
+		displayFolder: 05 Variants
+		lineageTag: 5cdc9f38-f500-4051-9f45-7c92e67e5f48
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure Transitions = COUNTROWS ( transitions )
+		formatString: 0
+		displayFolder: 06 Activities
+		lineageTag: 4d505bab-fb58-41e0-99f3-d414fb1036ad
+
+	measure 'Median Waiting Days' = MEDIAN ( transitions[duration_days] )
+		formatString: 0.0" days"
+		displayFolder: 06 Activities
+		lineageTag: 431dc6ea-6a24-489e-8ef7-5b675c6f2906
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'De Jure Fit %' =
+			
+			DIVIDE (
+			    CALCULATE ( [Items], 'cases'[dev_de_jure] == FALSE () ) + 0,
+			    CALCULATE ( [Items], NOT ISBLANK ( 'cases'[dev_de_jure] ) )
+			)
+		formatString: 0.0%
+		displayFolder: 04 Conformance
+		lineageTag: da908260-371d-4add-b1fd-3a9a064833d7
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'De Facto Fit %' =
+			
+			DIVIDE (
+			    CALCULATE ( [Items], 'cases'[dev_de_facto] = FALSE () ),
+			    CALCULATE ( [Items], NOT ISBLANK ( 'cases'[dev_de_facto] ) )
+			)
+		formatString: 0.0%
+		displayFolder: 04 Conformance
+		lineageTag: 0c5c61a7-eea0-4d18-b7c5-fabb4b9596a8
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Median Bottleneck Days' =
+			
+			CALCULATE ( [Median Waiting Days], transitions[transition] = "Record Invoice Receipt → Clear Invoice" )
+		formatString: 0.0" days"
+		displayFolder: 04 Conformance
+		lineageTag: 9a7b4a9a-3aa5-4c37-81aa-803f6ce56a86
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'De Jure Label' = "follow the documented process"
+		displayFolder: 04 Conformance\Labels
+		lineageTag: 2bca8522-0432-41ee-9a2e-0315444a1f33
+
+	measure 'De Facto Label' = "fit the discovered model"
+		displayFolder: 04 Conformance\Labels
+		lineageTag: 097c520e-3493-425c-9bc2-07ead754ff92
+
+	measure 'Violation Label' = "invoices not followed by clearing"
+		displayFolder: 04 Conformance\Labels
+		lineageTag: d3b25981-70d6-4658-948a-4f3240612221
+
+	measure 'Bottleneck Label' = "invoice receipt → clearing"
+		displayFolder: 04 Conformance\Labels
+		lineageTag: 29d4143b-4305-4229-b2bb-1747af6c01f8
+
+	measure 'Violation Rate PO to GR' =
+			
+			DIVIDE (
+			    CALCULATE ( [Items], 'cases'[rule_po_gr_violated] = TRUE () ),
+			    CALCULATE ( [Items], 'cases'[rule_po_gr_checked] = TRUE () )
+			)
+		formatString: 0.0%
+		displayFolder: 04 Conformance
+		lineageTag: f13f9efd-28ad-4118-8045-9dab65d4af05
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Violation Rate GR to IR' =
+			
+			DIVIDE (
+			    CALCULATE ( [Items], 'cases'[rule_gr_ir_violated] = TRUE () ),
+			    CALCULATE ( [Items], 'cases'[rule_gr_ir_checked] = TRUE () )
+			)
+		formatString: 0.0%
+		displayFolder: 04 Conformance
+		lineageTag: 6d01af6c-a052-490b-b4b7-58f876f8b761
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Violation Rate by Rule' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( Rules[Rule Order] ),
+			    1, [Violation Rate PO to GR],
+			    2, [Violation Rate GR to IR],
+			    3, [Violation Rate IR to Clearing]
+			)
+		formatString: 0.0%
+		displayFolder: 04 Conformance
+		lineageTag: e5a9c96d-8262-4f56-90f7-b03e1cbaa939
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Items Checked by Rule' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( Rules[Rule Order] ),
+			    1, CALCULATE ( [Items], 'cases'[rule_po_gr_checked] = TRUE () ),
+			    2, CALCULATE ( [Items], 'cases'[rule_gr_ir_checked] = TRUE () ),
+			    3, CALCULATE ( [Items], 'cases'[rule_ir_clear_checked] = TRUE () )
+			)
+		formatString: 0
+		displayFolder: 04 Conformance
+		lineageTag: 74aca9d8-8aac-402e-af0a-b5aad872a498
+
+	measure 'Items Violated by Rule' =
+			
+			SWITCH (
+			    SELECTEDVALUE ( Rules[Rule Order] ),
+			    1, CALCULATE ( [Items], 'cases'[rule_po_gr_violated] = TRUE () ),
+			    2, CALCULATE ( [Items], 'cases'[rule_gr_ir_violated] = TRUE () ),
+			    3, CALCULATE ( [Items], 'cases'[rule_ir_clear_violated] = TRUE () )
+			)
+		formatString: 0
+		displayFolder: 04 Conformance
+		lineageTag: d41801a3-2ec3-43fa-91f2-79d318b6b5f0
+
+	measure 'Total Waiting Days' = SUM ( transitions[duration_days] )
+		formatString: #,0.00
+		displayFolder: 06 Activities
+		lineageTag: 3e258fe5-7ff6-4598-9081-85cf6f1a28b8
+
+	measure 'Bottleneck Colour' =
+			
+			VAR r = RANKX ( ALLSELECTED ( transitions[transition] ), [Total Waiting Days], , DESC )
+			RETURN IF ( r <= 3, "#1A5A96", "#B5B5B5" )
+		displayFolder: 99 Helpers
+		lineageTag: 1fa430e6-e67a-400a-ac71-6da250277374
+
+	measure 'Waiting Time Share %' =
+			
+			DIVIDE (
+			    [Total Waiting Days],
+			    CALCULATE ( [Total Waiting Days], REMOVEFILTERS ( transitions[transition] ) )
+			)
+		formatString: 0.0%
+		displayFolder: 02 Throughput
+		lineageTag: 75f8aa01-92a4-4b3d-9e43-af3edf5fa694
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Items Violated IR to Clearing' =
+			
+			CALCULATE ( [Items], 'cases'[rule_ir_clear_violated] = TRUE () ) + 0
+		formatString: #,0
+		displayFolder: 04 Conformance
+		lineageTag: 7d6386cb-695c-4543-a64a-3927de2680cc
+
+	measure Vendors = DISTINCTCOUNT ( 'cases'[vendor_id] )
+		formatString: #,0
+		displayFolder: 07 Vendors
+		lineageTag: ce38336e-c35e-4d39-9c2b-104308520c78
+
+	measure 'Rated Vendors' =
+			
+			CALCULATE ( [Vendors], vendors[tier_status] = "rated" )
+		formatString: 0
+		displayFolder: 07 Vendors
+		lineageTag: 86014e95-afb4-4e1b-b355-94dfa1591a74
+
+	measure 'Silver+ Vendor Share %' =
+			
+			DIVIDE ( CALCULATE ( [Vendors], vendors[award_tier] = "Silver+" ), [Rated Vendors] )
+		formatString: 0.0%
+		displayFolder: 07 Vendors
+		lineageTag: 15244763-3201-4ecd-8c63-37330886a73c
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Top 10 Vendor Share %' =
+			
+			VAR top10 = TOPN ( 10, VALUES ( 'cases'[vendor_id] ), [Net Worth] )
+			RETURN DIVIDE ( CALCULATE ( [Net Worth], top10 ), [Net Worth] )
+		formatString: 0.0%
+		displayFolder: 07 Vendors
+		lineageTag: d8be5b07-f416-4f14-931d-3baef090ab2c
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Vendors Label' = "with " & FORMAT ( [Items], "#,0" ) & " items"
+		displayFolder: 07 Vendors\Labels
+		lineageTag: cad1ff8a-df4b-41f1-bd44-18ab7611c862
+
+	measure 'Net Worth Label' = "net worth of all items"
+		displayFolder: 07 Vendors\Labels
+		lineageTag: a0a058f1-a601-4ea4-9786-c8dc757289c7
+
+	measure 'Top 10 Label' = "of net worth with the top 10 vendors"
+		displayFolder: 07 Vendors\Labels
+		lineageTag: c3b89d9a-4f3f-4fc5-ae13-098c1a99c69a
+
+	measure 'Silver+ Label' =
+			
+			FORMAT ( CALCULATE ( [Vendors], vendors[award_tier] = "Silver+" ), "#,0" )
+			    & " of " & FORMAT ( [Rated Vendors], "#,0" ) & " rated vendors"
+		displayFolder: 07 Vendors\Labels
+		lineageTag: 05c5178e-6ead-42c1-9ef3-09b436e9d091
+
+	measure 'Net Worth Share Spend Area %' =
+			
+			DIVIDE ( [Net Worth], CALCULATE ( [Net Worth], ALLSELECTED ( 'cases'[spend_area] ) ) )
+		formatString: 0.0%
+		displayFolder: 07 Vendors
+		lineageTag: 7835da57-451e-4539-bf51-cbaa700c8203
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Median GR to Invoice Lag' =
+			
+			CALCULATE ( MEDIAN ( 'cases'[median_lag_days] ), NOT ISBLANK ( 'cases'[mult_group] ) )
+		formatString: 0.0" days"
+		displayFolder: 07 Vendors
+		lineageTag: fded153f-dbf0-43fa-9246-0007c66a3ddc
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Median Invoice Clearing' =
+			
+			CALCULATE ( MEDIAN ( 'cases'[median_clear_days] ), NOT ISBLANK ( 'cases'[mult_group] ) )
+		formatString: 0.0" days"
+		displayFolder: 07 Vendors
+		lineageTag: e50302c0-fe1e-4b65-9e82-2fea3517dc82
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'RQ1 Items' = CALCULATE ( [Items], NOT ISBLANK ( 'cases'[mult_group] ) )
+		formatString: 0
+		displayFolder: 07 Vendors
+		lineageTag: e7ffbdf8-e946-4eb4-866d-040e891cd806
+
+	measure 'Test Items' = COUNTROWS ( test_predictions )
+		formatString: #,0
+		displayFolder: 08 Models
+		lineageTag: ea70a54e-e4a9-4234-836d-6663ff12d975
+
+	measure MAE = AVERAGEX ( test_predictions, ABS ( test_predictions[error_days] ) )
+		formatString: 0.00" days"
+		displayFolder: 08 Models
+		lineageTag: efcd7fd7-9d2f-4bde-b97a-10184960e0e5
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure RMSE = SQRT ( AVERAGEX ( test_predictions, test_predictions[error_days] ^ 2 ) )
+		formatString: 0.00" days"
+		displayFolder: 08 Models
+		lineageTag: b740a20e-52f8-4956-8ae3-e4c7cfb43397
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure R² =
+			
+			VAR avgActual = AVERAGE ( test_predictions[actual_days] )
+			VAR ssRes = SUMX ( test_predictions, test_predictions[error_days] ^ 2 )
+			VAR ssTot = SUMX ( test_predictions, ( test_predictions[actual_days] - avgActual ) ^ 2 )
+			RETURN 1 - DIVIDE ( ssRes, ssTot )
+		formatString: 0.000
+		displayFolder: 08 Models
+		lineageTag: 57827827-a5c7-4b5d-b227-7726eab534dd
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'Model B Macro F1' =
+			
+			CALCULATE ( MAX ( model_performance[value] ), model_performance[metric] = "test_macro_f1" )
+		formatString: 0.00
+		displayFolder: 08 Models
+		lineageTag: c1def3a3-7cf7-460d-9962-7f6e7ffc3391
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	measure 'MAE Label' = "mean absolute error on " & FORMAT ( [Test Items], "#,0" ) & " test items"
+		displayFolder: 08 Models\Labels
+		lineageTag: 0a8bc4cd-5583-4674-9a90-f1d0c602052d
+
+	measure 'R² Label' = "Part 1: share of variation explained"
+		displayFolder: 08 Models\Labels
+		lineageTag: a9305823-38be-4845-8acc-160d0aed56b0
+
+	measure 'Test Items Label' = "Part 1: cleared items held out for testing"
+		displayFolder: 08 Models\Labels
+		lineageTag: ef7a931b-d1ee-4f2d-8b88-d3f8d96f580e
+
+	measure 'F1 Label' = "Part 2B: macro F1 on the test set"
+		displayFolder: 08 Models\Labels
+		lineageTag: 3165ab26-aa61-4fe1-94f3-71a0292feacf
+
+	measure 'RMSE Label' = "Part 1: root mean squared error"
+		displayFolder: 08 Models\Labels
+		lineageTag: 9a00f6d6-12e7-4c52-92b2-9164fbc4188c
+
+	measure 'Mean Error' = AVERAGE ( test_predictions[error_days] )
+		formatString: 0.0" days"
+		displayFolder: 08 Models
+		lineageTag: 9247edd3-c0c4-4726-871d-8fa5eea2ac23
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	partition *Measures = m
+		mode: import
+		source =
+				let
+				    Source = Table.FromRows(Json.Document(Binary.Decompress(Binary.FromText("i44FAA==", BinaryEncoding.Base64), Compression.Deflate)), let _t = ((type nullable text) meta [Serialized.Text = true]) in type table [#"*Measures" = _t]),
+				    #"Changed Type" = Table.TransformColumnTypes(Source,{{"*Measures", type text}}),
+				    #"Renamed Columns" = Table.RenameColumns(#"Changed Type",{{"*Measures", "number of items"}}),
+				    #"Removed Columns" = Table.RemoveColumns(#"Renamed Columns",{"number of items"})
+				in
+				    #"Removed Columns"
+
+	annotation PBI_ResultType = Table
+

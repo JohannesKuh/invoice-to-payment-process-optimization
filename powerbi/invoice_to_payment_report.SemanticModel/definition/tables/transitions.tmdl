@@ -1,0 +1,69 @@
+table transitions
+	lineageTag: aa4d9525-757a-4a34-a6dc-2b6a77d7eb79
+
+	column case_id
+		dataType: string
+		isHidden
+		lineageTag: 4289ff3a-523b-43b1-bcc2-e385be78c2f7
+		summarizeBy: none
+		sourceColumn: case_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column step
+		dataType: int64
+		formatString: 0
+		lineageTag: 2a786023-96b6-410f-815c-326fae1fc2ed
+		summarizeBy: none
+		sourceColumn: step
+
+		annotation SummarizationSetBy = User
+
+	column from_activity
+		dataType: string
+		lineageTag: b62228bf-8cdc-4b50-a609-b09c3ac26b1d
+		summarizeBy: none
+		sourceColumn: from_activity
+
+		annotation SummarizationSetBy = Automatic
+
+	column to_activity
+		dataType: string
+		lineageTag: a584bffb-e231-4d02-b794-2bbd02a6b153
+		summarizeBy: none
+		sourceColumn: to_activity
+
+		annotation SummarizationSetBy = Automatic
+
+	column duration_days
+		dataType: double
+		lineageTag: 160dcf7c-792c-43ec-a75d-62319b5a046d
+		summarizeBy: none
+		sourceColumn: duration_days
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column transition
+		dataType: string
+		lineageTag: a9acf24e-c511-42f4-ae15-0f404e987916
+		summarizeBy: none
+		sourceColumn: transition
+
+		annotation SummarizationSetBy = Automatic
+
+	partition transitions = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadParquet("transitions")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,116 @@
+table feature_importance
+	lineageTag: 4b1a2692-fcc9-4900-972e-5a2093a62fa7
+
+	column feature
+		dataType: string
+		lineageTag: 3b784caa-6d26-4f2b-8ba4-82e8042bb606
+		summarizeBy: none
+		sourceColumn: feature
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column value
+		dataType: double
+		lineageTag: 4dcdf3ae-0c45-4314-997e-4df00becaa30
+		summarizeBy: none
+		sourceColumn: value
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column share
+		dataType: double
+		formatString: 0.0%
+		lineageTag: 68dbf621-7fba-4282-a7f0-ccd041976ed5
+		summarizeBy: none
+		sourceColumn: share
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isCustom":true}
+
+	column task
+		dataType: string
+		lineageTag: fd07316e-7086-4731-a9e7-ddab7cf29044
+		summarizeBy: none
+		sourceColumn: task
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column model
+		dataType: string
+		lineageTag: a99682be-7474-47fc-816a-e53c068968c1
+		summarizeBy: none
+		sourceColumn: model
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column measure
+		dataType: string
+		lineageTag: 5990cb14-f055-4035-b206-46c1321ec9f2
+		summarizeBy: none
+		sourceColumn: measure
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Feature Label' =
+			
+			SWITCH (
+			    feature_importance[feature],
+			    "sub_spend_area", "Sub-spend area",
+			    "spend_area", "Spend area",
+			    "vendor_tier", "Vendor tier",
+			    "spend_classification", "Spend classification",
+			    "item_type", "Item type",
+			    "item_category", "Invoicing type",
+			    "document_type", "Document type",
+			    "gr_based_inv_verif", "GR-based invoice verification",
+			    "order_value", "Order value",
+			    "item_line_position_numeric", "Item line position",
+			    feature_importance[feature]
+			)
+		lineageTag: 1799fe54-5bf4-4d5b-9a53-46331b2315c0
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Model Button' =
+			
+			SWITCH (
+			    feature_importance[model],
+			    "XGBoost (champion)", "Part 1",
+			    "Random forest (champion)", "Part 2B",
+			    feature_importance[model]
+			)
+		lineageTag: ff8c10af-1981-48a3-b793-da8fbad5b91d
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition feature_importance = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadParquet("feature_importance")
+				in
+				    Source
+
+	changedProperty = IsHidden
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

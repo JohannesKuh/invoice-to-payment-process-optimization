@@ -1,0 +1,206 @@
+table resources
+	lineageTag: ef99b10b-2e5e-493e-a714-38a397f29cf4
+
+	column resource
+		dataType: string
+		lineageTag: 96c27be9-aa34-431f-bf18-74f71c87faea
+		summarizeBy: none
+		sourceColumn: resource
+
+		annotation SummarizationSetBy = Automatic
+
+	column resource_type
+		dataType: string
+		lineageTag: 8ed28082-8a20-47b0-aa71-1f431e60e2d0
+		summarizeBy: none
+		sourceColumn: resource_type
+
+		annotation SummarizationSetBy = Automatic
+
+	column events
+		dataType: int64
+		formatString: 0
+		lineageTag: 7e0240d8-d51b-4a32-a8a5-0931dd170bad
+		summarizeBy: none
+		sourceColumn: events
+
+		annotation SummarizationSetBy = User
+
+	column cases
+		dataType: int64
+		formatString: 0
+		lineageTag: f4fb744c-0e93-490e-9b8a-6c2a3edc5e63
+		summarizeBy: none
+		sourceColumn: cases
+
+		annotation SummarizationSetBy = User
+
+	column activities
+		dataType: int64
+		formatString: 0
+		lineageTag: 521d2011-c2e4-4e66-9e6e-8c0070028188
+		summarizeBy: none
+		sourceColumn: activities
+
+		annotation SummarizationSetBy = User
+
+	column first_event
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: b31d34e6-2432-477f-901c-867ec9417d78
+		summarizeBy: none
+		sourceColumn: first_event
+
+		annotation SummarizationSetBy = Automatic
+
+	column last_event
+		dataType: dateTime
+		formatString: General Date
+		lineageTag: 5d35bb20-cb14-4080-803b-128db617e592
+		summarizeBy: none
+		sourceColumn: last_event
+
+		annotation SummarizationSetBy = Automatic
+
+	column partners_out
+		dataType: double
+		lineageTag: 18b64eb5-033b-4055-9777-9ef9b408944a
+		summarizeBy: none
+		sourceColumn: partners_out
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column partners_in
+		dataType: double
+		lineageTag: 8318067e-8f05-4e0c-9280-2de2381e3fd5
+		summarizeBy: none
+		sourceColumn: partners_in
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column handovers_out
+		dataType: double
+		lineageTag: dd616622-5420-4993-aa62-b9dcdc75ed80
+		summarizeBy: none
+		sourceColumn: handovers_out
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column handovers_in
+		dataType: double
+		lineageTag: 2e01bdb6-f7cc-4881-ad7e-66f6f5a2e907
+		summarizeBy: none
+		sourceColumn: handovers_in
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column betweenness
+		dataType: double
+		lineageTag: 646d68c1-dc86-4cfc-be4b-ac65654ad346
+		summarizeBy: none
+		sourceColumn: betweenness
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column pagerank
+		dataType: double
+		lineageTag: 91e78eff-be24-4a91-a6ba-8f7197dba649
+		summarizeBy: none
+		sourceColumn: pagerank
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column collaborators
+		dataType: double
+		lineageTag: 129baa10-0f54-4443-a692-3cf8873c00ae
+		summarizeBy: none
+		sourceColumn: collaborators
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column steps_inv_receipt
+		dataType: double
+		lineageTag: c2970e2c-b5a1-4d16-83b4-24c1e3a81709
+		summarizeBy: none
+		sourceColumn: steps_inv_receipt
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column steps_payment_block
+		dataType: double
+		lineageTag: 3524e454-6e47-40f8-a6eb-96a1b0555ca3
+		summarizeBy: none
+		sourceColumn: steps_payment_block
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column median_lag_days_inv_receipt
+		dataType: double
+		lineageTag: 9f9810d1-a49c-4062-9b14-873aa01711f3
+		summarizeBy: none
+		sourceColumn: median_lag_days_inv_receipt
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column median_lag_days_payment_block
+		dataType: double
+		lineageTag: 975ba144-e41a-4f18-97fd-21e6cfb36ae0
+		summarizeBy: none
+		sourceColumn: median_lag_days_payment_block
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column median_workload_inv_receipt
+		dataType: double
+		lineageTag: 53eca358-e896-4658-ae83-ac84904bc166
+		summarizeBy: none
+		sourceColumn: median_workload_inv_receipt
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column median_workload_payment_block
+		dataType: double
+		lineageTag: edbdaaf5-4d3f-4d49-bae8-ed9c134394e4
+		summarizeBy: none
+		sourceColumn: median_workload_payment_block
+
+		annotation SummarizationSetBy = User
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	partition resources = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadParquet("resources")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

@@ -1,0 +1,32 @@
+model Model
+	culture: en-US
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	valueFilterBehavior: independent
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+annotation PBI_QueryOrder = ["DataFolder","fnLoadParquet","events","cases","vendors","pair_lag","invoice_clearing","resources","test_predictions","feature_importance","model_performance","*Measures","variants","transitions","Rules"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
+ref table events
+ref table cases
+ref table vendors
+ref table pair_lag
+ref table invoice_clearing
+ref table resources
+ref table test_predictions
+ref table feature_importance
+ref table model_performance
+ref table *Measures
+ref table variants
+ref table transitions
+ref table Date
+ref table Rules
+
+ref cultureInfo en-US
+

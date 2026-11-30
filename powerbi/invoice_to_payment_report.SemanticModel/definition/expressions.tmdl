@@ -1,0 +1,18 @@
+/// BPI Challenge 2019_Data -> powerbi_data
+expression DataFolder = "G:\Meine Ablage\Colab Notebooks\Invoice-to-Payment Process Project\BPI Challenge 2019_Data\powerbi_data\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: f27b8eca-7509-41de-8d79-adc5469b3ca2
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Text
+
+expression fnLoadParquet =
+		// Load one exported table from the powerbi_data folder by name
+		(tableName as text) as table =>
+		    Parquet.Document(File.Contents(DataFolder & tableName & ".parquet"))
+	lineageTag: 6772e09a-afcf-44aa-83e8-56ac02f19c77
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Function
+

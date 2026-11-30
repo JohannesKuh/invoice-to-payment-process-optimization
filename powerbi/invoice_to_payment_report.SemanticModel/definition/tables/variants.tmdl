@@ -1,0 +1,92 @@
+table variants
+	lineageTag: 64a26beb-a3f0-4c29-8e7c-09a4f1ccf3cb
+
+	column variant_id
+		dataType: string
+		lineageTag: 590e7e08-c7ae-474f-b1ed-63c15ebe0501
+		summarizeBy: none
+		sourceColumn: variant_id
+
+		changedProperty = IsHidden
+
+		annotation SummarizationSetBy = Automatic
+
+	column variant_rank
+		dataType: int64
+		formatString: 0
+		lineageTag: 8ebd691d-d272-457e-a936-d6ac6cdbb85c
+		summarizeBy: none
+		sourceColumn: variant_rank
+
+		annotation SummarizationSetBy = User
+
+	column items
+		dataType: int64
+		formatString: 0
+		lineageTag: d576d0e8-dfe9-4b39-94fd-10741f322cc8
+		summarizeBy: none
+		sourceColumn: items
+
+		annotation SummarizationSetBy = User
+
+	column n_activities
+		dataType: int64
+		formatString: 0
+		lineageTag: 55d1a1e3-f740-4f59-bd51-16b77165a4b9
+		summarizeBy: none
+		sourceColumn: n_activities
+
+		annotation SummarizationSetBy = User
+
+	column sequence
+		dataType: string
+		lineageTag: 639e2755-f899-4fa2-a83d-7d65b404542e
+		summarizeBy: none
+		sourceColumn: sequence
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Frequency Band' =
+			
+			SWITCH (
+			    TRUE (),
+			    variants[items] = 1, "1",
+			    variants[items] <= 10, "2–10",
+			    variants[items] <= 100, "11–100",
+			    "> 100"
+			)
+		lineageTag: 84bcea6b-d367-41f1-9ca6-d53f44765c31
+		summarizeBy: none
+		sortByColumn: 'Frequency Band Order'
+
+		changedProperty = SortByColumn
+
+		annotation SummarizationSetBy = Automatic
+
+	column 'Frequency Band Order' =
+			
+			SWITCH (
+			    TRUE (),
+			    variants[items] = 1, 1,
+			    variants[items] <= 10, 2,
+			    variants[items] <= 100, 3,
+			    4
+			)
+		formatString: 0
+		lineageTag: c4b1777a-5cf6-4c75-9c22-c3dec4f39c81
+		summarizeBy: none
+
+		annotation SummarizationSetBy = Automatic
+
+	partition variants = m
+		mode: import
+		source =
+				let
+				    Source = fnLoadParquet("variants")
+				in
+				    Source
+
+	annotation PBI_NavigationStepName = Navigation
+
+	annotation PBI_ResultType = Table
+

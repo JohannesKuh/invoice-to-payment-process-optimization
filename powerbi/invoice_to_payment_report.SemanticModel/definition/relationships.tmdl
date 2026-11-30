@@ -1,0 +1,42 @@
+relationship ef12ee75-4d48-3f0b-097d-5db8e19385dd
+	fromColumn: events.case_id
+	toColumn: cases.case_id
+
+relationship d7f84df1-efc8-becf-8ded-1924e5e42c94
+	fromColumn: pair_lag.case_id
+	toColumn: cases.case_id
+
+relationship ff85499f-8c26-1974-e647-62869be15468
+	fromColumn: invoice_clearing.case_id
+	toColumn: cases.case_id
+
+relationship a687790e-3427-1817-b613-65d46402907e
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: cases.case_id
+	toColumn: test_predictions.case_id
+
+relationship 3298932a-c269-efcf-2124-e855d6370257
+	fromColumn: cases.vendor_id
+	toColumn: vendors.vendor_id
+
+relationship 45922024-003b-0c7c-4e4f-0e168e3e40cc
+	fromColumn: events.resource
+	toColumn: resources.resource
+
+relationship 4581c0d4-3b63-54ea-e78b-197da14aa651
+	fromColumn: invoice_clearing.recorder
+	toColumn: resources.resource
+
+relationship 386c81ef-218e-373e-be72-53a3957275ac
+	fromColumn: cases.variant_id
+	toColumn: variants.variant_id
+
+relationship dfcd39f3-93c5-e62e-f4cc-9e89fafc1cdc
+	fromColumn: transitions.case_id
+	toColumn: cases.case_id
+
+relationship 9dd43727-8973-46ae-6ec6-50da2c0f14fa
+	fromColumn: cases.'Start Date'
+	toColumn: Date.Date
+
