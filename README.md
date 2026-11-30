@@ -65,7 +65,7 @@ This project follows the three original questions posed by the BPI Challenge, ex
 1. **Process discovery:** Is there a collection of process models that together properly describe the process captured in this data? (The challenge itself identifies at least four underlying flow types — 3-way matching with GR-based invoicing, 3-way matching without, 2-way matching and consignment.)
 2. **Throughput analysis (enhancement):** What is the throughput of the invoicing process — the time between goods receipt, invoice receipt and payment (invoice clearing) — including matching the correct goods receipts to invoices when a single line item has several of each?
 3. **Conformance and deviation:** Which purchase documents stand out from the log, where do they deviate from the discovered process models and how severe are these deviations — both in terms of process flow and invoice values (e.g. vendors producing disproportionate rework due to invoice errors)?
-4. **Prediction (this project's extension):** Based on the findings in sections 1-3, three predictive models were developed addressing throughput and vendors' performance:
+4. **Prediction (beyond the original challenge questions):** Based on the findings in sections 1-3, three predictive models were developed addressing throughput and vendors' performance:
    - Part 1 — Case-Level Throughput Prediction: How long will a specific case take to clear?
    - Part 2 — Vendor Award Prediction: How reliable is an existing vendor (Model A; vendor-level) or a new vendor (Model B; order-level)? 
 5. **Resource and object perspectives (this project's extensions):** Who hands work to whom and does the recorder affect delays (social network analysis)? How do multiple goods receipts and invoices per item relate to delays and how long does an invoice wait for its goods receipt at object level (object-centric process mining, which also addresses the matching problem in question 2)? The results are brought together in two Power BI reports and prioritized in a PICK chart of recommended actions.
@@ -290,7 +290,7 @@ reference model.*
   **business volume does not drive violations; the worst rates
   concentrate among mid-sized vendors.**
 
-**4. Prediction (this project's extension, Notebook 6):** Based on these findings, three models were developed predicting throughput
+**4. Prediction (beyond the original challenge questions, Notebook 6):** Based on these findings, three models were developed predicting throughput
 (Part 1) and vendors' performance (Part 2):
 
 - **Part 1 — Case-Level Throughput Prediction:** The **champion model
