@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "invoice_to_payment_report"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "d9d9ba13-f5b2-4ec3-9106-2b87ade8a917"
+  }
+}
