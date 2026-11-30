@@ -343,6 +343,31 @@ as dominant by two independent methods.*
 `spend_classification_NPR` and `order_value` as the dominant drivers of
 vendor tier predictions, consistently across all three award tiers.*
 
+## Key Findings — Extensions
+
+**Social network analysis (Notebook 8):**
+- **589** human users execute **65.6%** of events; the **19** batch accounts perform only **12** activities but appear in **32.6%** of cases, and **95.7%** of their handovers go to a human (human → batch → human)
+- Centrality reveals four roles: work sinks at the end of the process (e.g. `user_002`, `user_005`), brokers between process phases (e.g. `user_029`), a source starting cases (e.g. `user_045`) and a hub at invoice entry (e.g. `user_013`)
+- The bottleneck Record Invoice Receipt → Clear Invoice is not caused by clearing (`user_002` clears **86.9%** of it at the overall median); the waiting time varies with who records the invoice (**21.95** to **43.95** days, **51.09** for batch accounts)
+- Workload does not follow the inverted U of the Yerkes-Dodson law: at invoice entry, recorders are faster in busier weeks (**9.1%** shorter lag per standard deviation)
+
+![Handover-of-work network](images/08_social_network_analysis/handover_network.png)
+
+**Object-centric process mining (Notebook 9):**
+- Object multiplicity is rare: **79.20%** of items have exactly one goods receipt and one invoice; more related objects do not go with longer payment delay (Spearman **−0.009**), but surplus invoices do (median clearing time **55.04** vs. **31.11** days for surplus goods receipts)
+- The object-centric directly-follows graph separates the invoice and goods receipt flows: invoices mostly run Vendor creates invoice → Record Invoice Receipt → Clear Invoice, a second path leads via Remove Payment Block (**54,359** invoice receipts, **46,944** of them then cleared), and **29,516** invoices end at the receipt without clearing; goods receipts have a single step (**2,001** cancellations)
+- The invoice follows its goods receipt after a median of **9.21** days; the **vendor** explains **39.28%** of this lag and **63.65%** of the clearing-time variation, the recorder adds **8.33%** beyond it, which answers the open question from Notebook 8
+- k-means separates one large mainly one-to-one vendor cluster (**443** vendors) from three small segments (high multiplicity, invoice surplus, service); OCPQ reproduces four key figures exactly
+
+![Object-centric directly-follows graph](images/09_object_centric_process_mining/ocdfg.png)
+
+**Power BI reports (Notebook 10, [main report PDF](powerbi/invoice_to_payment_report.pdf), [process map PDF](powerbi/invoice_to_payment_process_map.pdf)):**
+- The reports reproduce the notebook results exactly (e.g. rule violations **13.16%**, bottleneck median **36.19** days, Notebook 9 segment medians) and bring them together on five pages plus a process map
+- Only **37.4%** of invoices are paid within 30 days and **67.3%** within 60 days, far below the Fair Payment Code's 95% target; invoice receipt → clearing causes **35.3%** of all waiting time between activities
+- **1,373** of **7,711** variants cover the **66.9%** of main-flow items that follow the documented process; on completed items only, the de jure fit rises to **85.2%**, so many apparent deviations are items still open at extraction
+
+![Power BI report, Overview page](images/powerbi/01_overview.png)
+
 ## Business Recommendations
 
 The recommendations cover two areas: how to use the prediction models in practice and which process improvements to prioritize. The findings of the prediction models and of the overall process mining analysis (summarized in the Power BI report) are combined in an impact/effort matrix to prioritize actions, following the impact/effort matrix of the [American Society for Quality](https://asq.org/quality-resources/impact-effort-matrix) and the PICK chart for process improvement decisions ([Badiru & Thomas, 2013](https://www.afit.edu/BIOS/publications/BadiruandThomas,PICKChartQuantification,2013.pdf)). Each recommendation is rated by its expected **payoff** and the **difficulty** of implementing it; both ratings are estimates, with the payoff based on the evidence from the notebooks and the Power BI report (page numbers refer to the report). The PICK chart sorts the recommendations into four quadrants: **Possible** (easy, low payoff), **Implement** (easy, high payoff), **Challenge** (hard, high payoff) and **Kill** (hard, low payoff). The data shows where time is lost, not why. In a real project, the recommendations would be starting points to investigate and validate with the process owners, who were not available for this public dataset.
