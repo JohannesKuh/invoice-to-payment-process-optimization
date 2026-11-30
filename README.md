@@ -146,7 +146,7 @@ The project follows the process mining cycle of discovery, conformance and enhan
   — since aggregate metrics can mask meaningful variation across these
   dimensions (e.g. a vendor-wide average duration can look acceptable
   while masking poor performance concentrated in a few individual
-  vendors).
+  vendors)
 - **Conformance checking:** BPI 2019 lacks a formal, machine-readable
   reference (de jure) process model, a known gap also faced by both
   winning BPI Challenge 2019 submissions
@@ -181,6 +181,35 @@ The project follows the process mining cycle of discovery, conformance and enhan
   importance, complemented by a dtreeviz visualization of a
   representative decision tree for structural interpretability, applied
   to both champion models
+
+## Extensions
+
+Three extensions complete the core analysis:
+
+- **Social network analysis (Notebook 8):** The resource perspective of the
+  process on the SRM-excluded log, along three questions: who hands work to
+  whom and which resources sit at the center of the process (handover and
+  centrality analysis with PM4Py); whether steps run by automated (batch)
+  accounts differ from human steps in throughput, deviation rate and
+  exception patterns, motivated by agent behavior mining
+  ([Vu et al., 2026](https://arxiv.org/abs/2606.20669)); and whether a
+  heavier workload changes how fast a resource works, testing the inverted U
+  of the Yerkes-Dodson law
+  ([Nakatumba & van der Aalst, 2010](https://www.vdaalst.com/publications/p585.pdf))
+- **Object-centric process mining (Notebook 9):** An OCEL 2.0 log that links
+  each event to all business objects it touches (purchase order items, goods
+  receipts, invoices and more) instead of flattening them into one case, to
+  answer three research questions: whether more related objects go with
+  longer delays (RQ1), how long invoices and goods receipts wait for each
+  other at object level (RQ2), and whether vendors can be segmented by their
+  object-interaction pattern (RQ3); all results are computed with PM4Py and
+  pandas and cross-checked with [OCPQ](https://ocpq.aarkue.eu/)
+- **Power BI reports (Notebook 10):** A star-schema data model of twelve
+  tables, a five-page main report (Overview, Process Explorer, Deviations &
+  Bottlenecks, Vendors & Spend, Prediction Models) and a separate process
+  map report built with the
+  [From Visuals Process Chart](https://fromvisuals.com/docs/process-chart/);
+  see [`powerbi/`](powerbi/) for the report files, PDF exports and setup
 
 ## Planned Extensions
 
