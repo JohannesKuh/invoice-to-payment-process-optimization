@@ -6,35 +6,36 @@ Process mining and machine learning applied to a SAP procurement dataset of a la
 
 - Applied process mining and predictive modeling to a real SAP procurement
   event log from a multinational company (BPI Challenge 2019),
-  covering 1,595,923 events across 251,734 cases
+  covering **1,595,923** events across **251,734** cases
 - Discovered that a single process model cannot describe this process —
-  at least four segmented models are required by item category, since
-  the two dominant flow types ("3-way match, invoice before GR", 77.37% of events and "3-way match, invoice after GR", 20.00% of events) produce unreadable
+  at least **four** segmented models are required by item category, since
+  the two dominant flow types ("3-way match, invoice before GR", **77.37%** of events and "3-way match, invoice after GR", **20.00%** of events) produce unreadable
   "spaghetti" models even after excluding known sub-populations
-- Found median end-to-end invoice clearing takes **63 days**, driven
+- Found median end-to-end invoice clearing takes **63** days, driven
   primarily by the Invoice Receipt → Clear Invoice stage (accounting for
   roughly two-thirds of the median total), with throughput varying mainly by category, activity and vendors (e.g. throughput time between the fastest and slowest vendors varies **20x**, requiring a targeted process improvement analysis)
 - Trained and tuned **three predictive models**: Case-level throughput
-  prediction (Part 1, champion: tuned XGBoost, RMSE = **20.05 days**, R² = 0.574)
+  prediction (Part 1, champion: tuned XGBoost, RMSE = **20.05** days, R² = **0.574**)
   and vendor reliability classification (No Award / Bronze /
   Silver+) for existing and new vendors (Part 2, Models A and B; Model
-  B's champion: Random Forest, cross-validated macro F1 = **0.729**), both
-  cross-validated against independent published BPI submissions
-- Model verification with SHAP & dtreeviz: Analysis independently
-  confirmed the feature importance of each champion model (Part 1: tuned
-  XGBoost, Part 2, Model B: Random Forest) — for example,
-  `spend_classification_NPR` and `order_value` account for **58%** of Model
-  B's total feature importance — three independent explainability
-  methods providing strong evidence of the discovered patterns
-- Business recommendations: Applying the tuned XGBoost throughput model
+  B's champion: Random Forest, macro F1 = **0.73** in cross-validation and **0.50** on the test set)
+- Model verification with SHAP & dtreeviz: Feature importance of each champion model (Part 1: tuned XGBoost, Part 2, Model B: Random Forest) is consistent across three explainability methods — for example, `spend_classification_NPR` and `order_value` account for **58%** of Model B's total feature importance
+- Social network analysis: Human users dominate the process (**589** human users execute **65.6%** of events), while just **19** batch accounts appear in **32.6%** of cases but hand **95.7%** of their work back to humans; the waiting time before clearing depends on who records the invoice (**21.95** to **43.95** days, **51.09** for batch accounts)
+- Object-centric process mining: **79.20%** of items have exactly one goods receipt and one invoice, only **8,044** have three or more objects (without service entry sheets); surplus invoices, not more objects in general, go with longer clearing (median **55.04** vs. **31.11** days for surplus goods receipts), and the vendor explains **39.28%** of the invoice lag after goods receipt
+- Power BI reports reproduce the notebook results and provide a static monitoring prototype of the analyzed process: Only **37.4%** of invoices are paid within 30 days and **66.9%** of items follow the documented process (**85.2%** of completed items)
+- Business recommendations: (1) Applying the tuned XGBoost throughput model
   (Part 1) to open cases identifies poor-performing vendor groups
-  demanding closer attention (e.g. "Insufficient Data" vendors, **~106 days**
+  demanding closer attention (e.g. "Insufficient Data" vendors, **~106** days
   to clear on average); applying Model B's champion Random Forest to
   vendor-tier prediction demonstrates confident, correct predictions
   (**>99%** top probability) in clear-cut cases, while also revealing when a
   prediction is a genuine close call that should be manually verified
-  rather than used for automatic classification
-- Business impact: Since over 60% of total procurement value results from
+  rather than used for automatic classification; (2) a PICK chart ranks **nine**
+  process improvement actions, **four** of which promise high payoff at low
+  difficulty: Review the largest slow-paying vendors, an early warning for
+  open items, analysis of the slowest sub-spend areas and clearing or closing
+  uncleared invoices
+- Business impact: Since over **60%** of total procurement value results from
   operational efforts, according to [Bain & Company (2022)](https://www.bain.com/insights/how-to-succeed-in-procurement-in-2022/), combining process mining and machine learning helps to identify real
   operational deficiencies — e.g. complex process flows, poor vendor
   performance — and predict them early, enabling active management decisions to improve overall procurement outcomes
