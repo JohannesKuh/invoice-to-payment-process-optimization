@@ -1,0 +1,17 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.14.0/schema.json",
+  "name": "17ce049a0254e360a2b5",
+  "position": {
+    "x": 1497.4704890387859,
+    "y": 0,
+    "z": 4000,
+    "height": 72.849915682967961,
+    "width": 422.52951096121416,
+    "tabOrder": 4000
+  },
+  "visual": {
+    "visualType": "pageNavigator",
+    "drillFilterOtherVisuals": true
+  },
+  "howCreated": "InsertVisualButton"
+}

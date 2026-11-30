@@ -1,0 +1,108 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.15.0/schema.json",
+  "name": "5a373ba680f003b4f63e",
+  "position": {
+    "x": 1204.0277523236025,
+    "y": 206.30134834402406,
+    "z": 22000,
+    "height": 40,
+    "width": 40,
+    "tabOrder": 22000
+  },
+  "visual": {
+    "visualType": "actionButton",
+    "objects": {
+      "icon": [
+        {
+          "properties": {
+            "shapeType": {
+              "expr": {
+                "Literal": {
+                  "Value": "'information'"
+                }
+              }
+            },
+            "lineColor": {
+              "solid": {
+                "color": {
+                  "expr": {
+                    "Literal": {
+                      "Value": "'#8A8A8A'"
+                    }
+                  }
+                }
+              }
+            },
+            "lineWeight": {
+              "expr": {
+                "Literal": {
+                  "Value": "1L"
+                }
+              }
+            }
+          },
+          "selector": {
+            "id": "default"
+          }
+        }
+      ],
+      "fill": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "false"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "visualContainerObjects": {
+      "visualLink": [
+        {
+          "properties": {
+            "show": {
+              "expr": {
+                "Literal": {
+                  "Value": "true"
+                }
+              }
+            },
+            "type": {
+              "expr": {
+                "Literal": {
+                  "Value": "'PageNavigation'"
+                }
+              }
+            },
+            "tooltip": {
+              "expr": {
+                "Literal": {
+                  "Value": "'Rated vendors only (502). Silver+ = Gold or Silver: at least 95% of invoices paid within 60 days, plus 90% within 30 days; Bronze = 95% within 60 days; No Award = rated but below Bronze. Vendor segments (Notebook 9): vendors with at least 30 items, clustered (k-means) by how their goods receipts and invoices match. Mainly one-to-one: 443 vendors, typically 98% of items with one goods receipt and one invoice. High multiplicity: 14 vendors, typically 56% of items with three or more documents. Invoice surplus: 14 vendors, typically 8% of items with more invoices than goods receipts. Service: 15 vendors, items with service entry sheets instead of goods receipts. Not segmented: fewer than 30 items.'"
+                }
+              }
+            }
+          }
+        }
+      ],
+      "background": [
+        {
+          "properties": {
+            "transparency": {
+              "expr": {
+                "Literal": {
+                  "Value": "100D"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "drillFilterOtherVisuals": true
+  },
+  "howCreated": "InsertVisualButton"
+}
