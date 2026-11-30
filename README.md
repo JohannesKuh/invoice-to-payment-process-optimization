@@ -349,7 +349,7 @@ The recommendations cover two areas: how to use the prediction models in practic
 
 ### Using the prediction models
 
-- **Part 1, throughput monitoring:** applied to the **38,047** open cases, the champion model predicts average clearing times from **~32 days** (Gold-tier vendors) to **~106 days** (vendors with insufficient data). "No Award" vendors hold **68%** of the open cases, so even moderate delays add up; Gold-tier vendors are fast enough to support early-payment discounts where such terms exist.
+- **Part 1, throughput monitoring:** Applied to the **38,047** open cases, the champion model predicts average clearing times from **~32 days** (Gold-tier vendors) to **~106 days** (vendors with insufficient data). "No Award" vendors hold **68%** of the open cases, so even moderate delays add up; Gold-tier vendors are fast enough to support early-payment discounts where such terms exist.
 - **Part 2, new-vendor tiers:** Model B returns a probability per tier, not just a label. Predictions with a clear top probability (**> 80–90%**) can be treated as reliable; close calls between adjacent tiers (within **~15** percentage points) need a manual look.
 
   | Case | Item Category | Order Value | Bronze | No Award | Silver+ | Predicted | Actual |
