@@ -411,8 +411,8 @@ Neither model is strong enough on its own. **Model A** (existing vendors, 445 ra
 
 | Payoff ↓ / Difficulty → | **Easy** | **Hard** |
 |---|---|---|
-| **High** | **Implement**<br>A1 Review slow large vendors<br>A2 Early warning for open items<br>A3 Analyze slow sub-spend areas<br>A4 Handling of uncleared invoices | **Challenge**<br>A5 Faster clearing after invoice receipt<br>A6 Quicker payment block removal<br>A7 Earlier invoice capture after goods receipt |
-| **Low** | **Possible**<br>A8 Review of quick cancellations | **Kill**<br>A9 Separate validation process for multiple goods receipts and invoices |
+| **High** | **Implement:**<br>A1 Review slow large vendors<br>A2 Early warning for open items<br>A3 Analyze slow sub-spend areas<br>A4 Handling of uncleared invoices | **Challenge:**<br>A5 Faster clearing after invoice receipt<br>A6 Quicker payment block removal<br>A7 Earlier invoice capture after goods receipt |
+| **Low** | **Possible:**<br>A8 Review of quick cancellations | **Kill:**<br>A9 Separate validation process for multiple goods receipts and invoices |
 
 #### Action table
 
