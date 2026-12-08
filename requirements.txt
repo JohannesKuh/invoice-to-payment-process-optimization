@@ -1,0 +1,20 @@
+# Python packages used in Notebooks 1–10 (developed in Google Colab;
+# Colab preinstalls most of these, each notebook installs the rest)
+pm4py
+pandas
+numpy
+scipy
+matplotlib
+seaborn
+networkx
+statsmodels
+scikit-learn
+xgboost
+optuna
+wandb
+joblib
+shap
+dtreeviz
+cairosvg
+pyarrow
+pulp==2.9.0  # pinned in Notebooks 8 and 9 for PM4Py compatibility
